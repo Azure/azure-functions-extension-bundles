@@ -65,6 +65,10 @@ extends:
 
         jobs:
           - template: eng/ci/templates/jobs/run-unit-test.yml@self
+          - template: eng/ci/templates/jobs/run-unit-test.yml@self
+            parameters:
+              os: linux
+              poolName: 1es-pool-azfunc-public
 
       - stage: Build
         dependsOn: []

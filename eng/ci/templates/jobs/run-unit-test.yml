@@ -1,29 +1,32 @@
+parameters:
+  - name: official
+    type: boolean
+    default: false
+
+  - name: os
+    type: string
+    default: windows
+    values:
+      - windows
+      - linux
+
+  # Required for linux; windows jobs use the pipeline's default pool.
+  - name: poolName
+    type: string
+    default: ''
+
 jobs:
-- job: RunUnitTests
-  displayName: Run Unit Tests
-
-  steps:
-  - task: UseDotNet@2
-    inputs:
-      packageType: 'sdk'
-      version: '8.x'
-      performMultiLevelLookup: true
-
-  - task: NuGetAuthenticate@1
-    displayName: 'NuGet Authenticate'
-
-  - task: DotNetCoreCLI@2
-    displayName: 'Restore tests'
-    inputs:
-      command: 'restore'
-      projects: 'ExtensionBundle.Tests.sln'
-      feedsToUse: 'config'
-      nugetConfigPath: 'NuGet.config'
-
-  - task: DotNetCoreCLI@2
-    displayName: 'Run tests'
-    inputs:
-      command: 'test'
-      arguments: '--configuration Release --no-restore'
-      projects: |
-        **/*Tests.csproj
+- ${{ if eq(parameters.os, 'linux') }}:
+  - job: RunUnitTestsLinux
+    displayName: Run Unit Tests (Linux)
+    pool:
+      name: ${{ parameters.poolName }}
+      image: 1es-ubuntu-24.04-min
+      os: linux
+    steps:
+    - template: /eng/ci/templates/steps/run-unit-test-steps.yml
+- ${{ else }}:
+  - job: RunUnitTests
+    displayName: Run Unit Tests
+    steps:
+    - template: /eng/ci/templates/steps/run-unit-test-steps.yml
