@@ -12,15 +12,18 @@
     and fetches Packages.props via GitHub raw content URL (works with shallow clones).
 
     Resolution order:
-    1. origin/main already has the requested host version
+    1. The core-tools branch (default v4) already has the requested host version
     2. Exact match in a release tag (e.g., tag 4.9.0 ships host 4.1047.100)
-    3. No match — caller should fall back to patching main
+    3. No match — caller should fall back to patching the branch
 
 .PARAMETER HostVersions
     Array of host versions to resolve (e.g., @("4.1047.100", "4.1048.100"))
 
 .PARAMETER CoreToolsDir
     Path to the core-tools git repository
+
+.PARAMETER CoreToolsBranch
+    Core Tools branch for the 4.x line (default: v4). main holds Core Tools v5.
 
 .EXAMPLE
     .\resolve-core-tools-tags.ps1 -HostVersions @("4.1047.100", "4.1046.100") -CoreToolsDir "path/to/core-tools"
@@ -32,7 +35,9 @@ param(
     [string[]]$HostVersions,
     
     [Parameter(Mandatory=$true)]
-    [string]$CoreToolsDir
+    [string]$CoreToolsDir,
+
+    [string]$CoreToolsBranch = "v4"
 )
 
 $ErrorActionPreference = "Stop"
@@ -59,26 +64,26 @@ foreach ($hv in $HostVersions) {
     $unresolved[$hv] = $true
 }
 
-# Result hashtable: hostVersion -> @{ Ref = "tag/ref"; Type = "tag"|"main"|"fallback" }
+# Result hashtable: hostVersion -> @{ Ref = "tag/ref"; Type = "tag"|"branch"|"fallback" }
 $result = @{}
 
 Push-Location $CoreToolsDir
 try {
-    # Step 1: Check main branch via GitHub raw URL (works with shallow clones)
-    Write-Host "`nChecking main branch..." -ForegroundColor Yellow
-    $mainPropsUrl = "https://raw.githubusercontent.com/Azure/azure-functions-core-tools/refs/heads/main/eng/build/Packages.props"
+    # Step 1: Check the core-tools branch via GitHub raw URL (works with shallow clones)
+    Write-Host "`nChecking $CoreToolsBranch branch..." -ForegroundColor Yellow
+    $mainPropsUrl = "https://raw.githubusercontent.com/Azure/azure-functions-core-tools/refs/heads/$CoreToolsBranch/eng/build/Packages.props"
     try {
         $mainPropsResponse = Invoke-WebRequest -Uri $mainPropsUrl -Headers $GitHubHeaders -ErrorAction Stop -TimeoutSec 10
         $mainHostVersion = Get-HostVersionFromProps -Content $mainPropsResponse.Content
-        Write-Host "  main has host version: $mainHostVersion" -ForegroundColor Gray
+        Write-Host "  $CoreToolsBranch has host version: $mainHostVersion" -ForegroundColor Gray
         
         if ($mainHostVersion -and $unresolved.ContainsKey($mainHostVersion)) {
-            $result[$mainHostVersion] = @{ Ref = "main"; Type = "main"; DisplayRef = "main (host $mainHostVersion)" }
+            $result[$mainHostVersion] = @{ Ref = $CoreToolsBranch; Type = "branch"; DisplayRef = "$CoreToolsBranch (host $mainHostVersion)" }
             $unresolved.Remove($mainHostVersion)
-            Write-Host "  ✓ Matched main for host $mainHostVersion" -ForegroundColor Green
+            Write-Host "  ✓ Matched $CoreToolsBranch for host $mainHostVersion" -ForegroundColor Green
         }
     } catch {
-        Write-Host "  ⚠ Could not check main branch: $_" -ForegroundColor Yellow
+        Write-Host "  ⚠ Could not check $CoreToolsBranch branch: $_" -ForegroundColor Yellow
     }
 
     if ($unresolved.Count -eq 0) {
@@ -125,10 +130,10 @@ try {
         }
     }
 
-    # Step 3: Anything still unresolved will use main + patching
+    # Step 3: Anything still unresolved will use the branch + patching
     foreach ($hv in @($unresolved.Keys)) {
-        $result[$hv] = @{ Ref = "main"; Type = "fallback"; DisplayRef = "main + patching (host $hv)" }
-        Write-Host "  ⚠ No exact match for host $hv — will use main + patching" -ForegroundColor Yellow
+        $result[$hv] = @{ Ref = $CoreToolsBranch; Type = "fallback"; DisplayRef = "$CoreToolsBranch + patching (host $hv)" }
+        Write-Host "  ⚠ No exact match for host $hv — will use $CoreToolsBranch + patching" -ForegroundColor Yellow
     }
 
     # Summary

@@ -36,6 +36,8 @@ resources:
     - repository: coretools
       type: git
       name: azure.azure-functions-core-tools
+      # The internal mirror has no v4 branch. This checkout only seeds the clone directory;
+      # build-multi-version-core-tools.ps1 fetches Core Tools 4.x from GitHub's v4 branch.
       ref: refs/heads/main
 
 variables:

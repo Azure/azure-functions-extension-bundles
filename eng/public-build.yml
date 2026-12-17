@@ -38,7 +38,8 @@ resources:
     - repository: coretools
       type: github
       name: Azure/azure-functions-core-tools
-      ref: refs/heads/main
+      # Core Tools 4.x lives on v4; main is Core Tools v5.
+      ref: refs/heads/v4
       endpoint: Azure-public
 
 extends:
