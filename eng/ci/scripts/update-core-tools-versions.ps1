@@ -81,34 +81,19 @@ $script:GitHubHeaders = @{
     "User-Agent" = "azure-functions-extension-bundles-emulator-tests"
 }
 
-# Verify the host tag exists
-$tagUri = "https://api.github.com/repos/Azure/azure-functions-host/git/refs/tags/v$HostVersion"
-try {
-    Write-Host "Verifying host tag v$HostVersion..." -ForegroundColor Gray
-    $response = Invoke-WebRequest -Uri $tagUri -Headers $script:GitHubHeaders -ErrorAction Stop
-    
-    # Check if we got HTML instead of JSON (GitHub error page)
-    $contentType = $response.Headers['Content-Type']
-    if ($contentType -like '*text/html*') {
-        Write-Warning "Received HTML response instead of JSON - tag verification failed"
-        Write-Host "Response preview: $($response.Content.Substring(0, [Math]::Min(200, $response.Content.Length)))" -ForegroundColor Yellow
-        throw "GitHub returned an error page for tag v$HostVersion"
-    }
-    
-    if ($response.StatusCode -ne 200) {
-        throw "Host tag v$HostVersion does not exist (HTTP $($response.StatusCode))"
-    }
-    
-    Write-Host "✓ Verified host tag v$HostVersion exists" -ForegroundColor Green
-} catch {
-    $errorMsg = $_.Exception.Message
-    if ($_.Exception.Response) {
-        $statusCode = $_.Exception.Response.StatusCode.value__
-        Write-Host "GitHub API returned status code: $statusCode" -ForegroundColor Yellow
-    }
-    Write-Error "Failed to verify host tag v$HostVersion : $errorMsg"
+# Verify the host tag exists. Use git rather than the GitHub REST API.
+$hostRepoUrl = "https://github.com/Azure/azure-functions-host.git"
+Write-Host "Verifying host tag v$HostVersion..." -ForegroundColor Gray
+$lsRemoteOutput = git ls-remote --tags $hostRepoUrl "refs/tags/v$HostVersion" 2>&1
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to verify host tag v$HostVersion : git ls-remote failed: $lsRemoteOutput"
     exit 1
 }
+if (-not ($lsRemoteOutput | Select-String -SimpleMatch "refs/tags/v$HostVersion")) {
+    Write-Error "Host tag v$HostVersion does not exist in $hostRepoUrl"
+    exit 1
+}
+Write-Host "✓ Verified host tag v$HostVersion exists" -ForegroundColor Green
 
 # Load Packages.props
 [xml]$packagesXml = Get-Content $PackagesPropsPath
