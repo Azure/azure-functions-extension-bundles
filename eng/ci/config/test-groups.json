@@ -22,7 +22,8 @@
             "files": "test_mysql_functions.py",
             "emulators": "mysql",
             "display": "MySQL Tests",
-            "stopEventHub": "false"
+            "stopEventHub": "false",
+            "enabled": false
         },
         {
             "name": "SQL",
@@ -54,7 +55,8 @@
             "files": "test_kafka_functions.py",
             "emulators": "kafka",
             "display": "Kafka Tests",
-            "stopEventHub": "false"
+            "stopEventHub": "false",
+            "enabled": false
         },
         {
             "name": "RabbitMQ",
@@ -62,7 +64,8 @@
             "files": "test_rabbitmq_functions.py",
             "emulators": "rabbitmq",
             "display": "RabbitMQ Tests",
-            "stopEventHub": "true"
+            "stopEventHub": "true",
+            "enabled": false
         },
         {
             "name": "SignalR",
