@@ -190,7 +190,11 @@ jobs:
         }
         
         $config = Get-Content $configPath -Raw | ConvertFrom-Json
-        $testGroups = $config.testGroups | ForEach-Object {
+        # Groups with "enabled": false are skipped; a missing flag means enabled.
+        $config.testGroups | Where-Object { $_.enabled -eq $false } | ForEach-Object {
+          Write-Host "##vso[task.logissue type=warning]Skipping disabled test group '$($_.name)'"
+        }
+        $testGroups = $config.testGroups | Where-Object { $_.enabled -ne $false } | ForEach-Object {
           @{
             Name = $_.name
             Group = $_.group

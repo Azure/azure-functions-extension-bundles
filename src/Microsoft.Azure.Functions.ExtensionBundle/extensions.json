@@ -177,7 +177,7 @@
   },
   {
     "id": "Microsoft.Azure.WebJobs.Extensions.WebPubSub",
-    "majorVersion": "1",
+    "version": "1.10.2",
     "name": "WebPubSub",
     "bindings": [
       "webpubsub",
@@ -282,5 +282,17 @@
     "bindings": [
       "connectorTrigger"
     ]
+  },
+  {
+    "id": "Microsoft.AspNetCore.Mvc.Core",
+    "version": "2.3.15",
+    "name": "MicrosoftAspNetCoreMvcCore",
+    "bindings": []
+  },
+  {
+    "id": "Microsoft.AspNetCore.Mvc.Formatters.Json",
+    "version": "2.3.15",
+    "name": "MicrosoftAspNetCoreMvcFormattersJson",
+    "bindings": []
   }
 ]

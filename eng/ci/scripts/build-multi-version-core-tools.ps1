@@ -9,17 +9,17 @@
 .DESCRIPTION
     This script:
     1. Fetches the latest N host tags from azure-functions-host repository
-    2. Resolves each host version to a core-tools tag or origin/main
+    2. Resolves each host version to a core-tools tag or the core-tools branch (default v4)
     3. For each version:
-       - Checks out the matching core-tools tag or origin/main (no patching needed)
+       - Checks out the matching core-tools tag or branch (no patching needed)
        - Applies minimal build compatibility fixes (rollForward, UpdateBuildNumber)
        - Builds the core tools
     4. Outputs all build artifacts
 
     Resolution order per host version:
     - Exact core-tools tag match → checkout tag (cleanest, no patching)
-    - origin/main already has this host version → checkout main (no patching)
-    - No match → checkout main + run update-core-tools-versions.ps1 (fallback)
+    - The branch already has this host version → checkout the branch (no patching)
+    - No match → checkout the branch + run update-core-tools-versions.ps1 (fallback)
 
 .PARAMETER Count
     Number of latest host tags to build (default: 2)
@@ -35,6 +35,9 @@
 .PARAMETER CloneDir
     Directory where the core-tools repository is located (must have full git history + tags)
 
+.PARAMETER CoreToolsBranch
+    Core Tools branch for the 4.x line (default: v4). main holds Core Tools v5.
+
 .EXAMPLE
     .\build-multi-version-core-tools.ps1 -Count 2 -Pattern "v4.10" -Configuration Release
 #>
@@ -44,7 +47,8 @@ param(
     [string]$Pattern = "v4.10",
     [string]$Configuration = "Release",
     [string]$CloneDir = "",
-    [string]$NuGetConfigPath = ""
+    [string]$NuGetConfigPath = "",
+    [string]$CoreToolsBranch = "v4"
 )
 
 $ErrorActionPreference = "Stop"
@@ -112,7 +116,7 @@ if (-not (Test-Path $FinalZipDir)) {
 }
 
 # Applies minimal build compatibility fixes after checkout.
-# These are universal fixes needed regardless of checkout source (tag, main, or fallback).
+# These are universal fixes needed regardless of checkout source (tag, branch, or fallback).
 function Apply-PostCheckoutFixes {
     param(
         [string]$RepoDir,
@@ -203,7 +207,7 @@ $latestTags | ForEach-Object {
 # Step 2: Resolve host versions to core-tools refs
 Write-Host "`nStep 2: Resolving core-tools refs for each host version..." -ForegroundColor Cyan
 $hostVersions = $latestTags | ForEach-Object { $_.VersionNoPrefix }
-$refMap = & $ResolveTagsScript -HostVersions $hostVersions -CoreToolsDir $CloneDir
+$refMap = & $ResolveTagsScript -HostVersions $hostVersions -CoreToolsDir $CloneDir -CoreToolsBranch $CoreToolsBranch
 
 if (-not $refMap) {
     Write-Error "Failed to resolve core-tools tags"
@@ -249,10 +253,10 @@ try {
                 $checkoutOutput = git checkout $refInfo.Ref 2>&1
                 if ($LASTEXITCODE -ne 0) { throw "git checkout failed: $checkoutOutput" }
             } else {
-                # main or fallback — fetch latest main from GitHub
-                Write-Host "  Fetching main from GitHub..." -ForegroundColor Gray
-                $fetchOutput = git fetch $CoreToolsGitHubUrl main --depth=1 2>&1
-                if ($LASTEXITCODE -ne 0) { throw "git fetch main failed: $fetchOutput" }
+                # branch or fallback — fetch latest branch from GitHub
+                Write-Host "  Fetching $CoreToolsBranch from GitHub..." -ForegroundColor Gray
+                $fetchOutput = git fetch $CoreToolsGitHubUrl $CoreToolsBranch --depth=1 2>&1
+                if ($LASTEXITCODE -ne 0) { throw "git fetch $CoreToolsBranch failed: $fetchOutput" }
                 $checkoutOutput = git checkout FETCH_HEAD 2>&1
                 if ($LASTEXITCODE -ne 0) { throw "git checkout FETCH_HEAD failed: $checkoutOutput" }
             }
