@@ -12,17 +12,19 @@
           "MessagePack": "2.5.307",
           "Microsoft.AspNetCore.Mvc.Core": "2.3.15",
           "Microsoft.AspNetCore.Mvc.Formatters.Json": "2.3.15",
+          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.6",
           "Microsoft.AspNetCore.WebUtilities": "2.3.14",
-          "Microsoft.Azure.DurableTask.Netherite.AzureFunctions": "3.1.2",
+          "Microsoft.Azure.DurableTask.Netherite.AzureFunctions": "3.1.1",
           "Microsoft.Azure.Functions.Extensions.Connector": "1.0.0",
           "Microsoft.Azure.Functions.Extensions.Mcp": "1.6.0",
           "Microsoft.Azure.SignalR.Serverless.Protocols": "1.11.1",
           "Microsoft.Azure.WebJobs.Extensions.CosmosDB": "4.16.1",
-          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.21.0",
-          "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged": "1.12.0",
+          "Microsoft.Azure.WebJobs.Extensions.Dapr": "1.0.1",
+          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.15.3",
+          "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged": "1.10.2",
           "Microsoft.Azure.WebJobs.Extensions.EventGrid": "3.5.0",
           "Microsoft.Azure.WebJobs.Extensions.EventHubs": "6.5.3",
-          "Microsoft.Azure.WebJobs.Extensions.Kafka": "4.3.3",
+          "Microsoft.Azure.WebJobs.Extensions.Kafka": "4.3.2",
           "Microsoft.Azure.WebJobs.Extensions.MySql": "1.0.133",
           "Microsoft.Azure.WebJobs.Extensions.RabbitMQ": "2.1.0",
           "Microsoft.Azure.WebJobs.Extensions.Redis": "1.0.0",
@@ -37,7 +39,7 @@
           "Microsoft.Azure.WebJobs.Extensions.Twilio": "3.0.2",
           "Microsoft.Azure.WebJobs.Extensions.WebPubSub": "1.10.2",
           "Microsoft.Data.SqlClient": "5.2.2",
-          "Microsoft.DurableTask.SqlServer.AzureFunctions": "1.9.0",
+          "Microsoft.DurableTask.SqlServer.AzureFunctions": "1.8.1",
           "Microsoft.IdentityModel.JsonWebTokens": "8.14.0",
           "Microsoft.NET.Sdk.Functions": "4.6.0",
           "System.Formats.Asn1": "6.0.1",
@@ -49,15 +51,18 @@
           "extensions.dll": {}
         }
       },
-      "Apache.Avro/1.12.0": {
+      "Apache.Avro/1.11.0": {
         "dependencies": {
           "Newtonsoft.Json": "13.0.4",
-          "System.CodeDom": "8.0.0"
+          "System.CodeDom": "4.4.0",
+          "System.Reflection": "4.3.0",
+          "System.Reflection.Emit.ILGeneration": "4.3.0",
+          "System.Reflection.Emit.Lightweight": "4.3.0"
         },
         "runtime": {
           "lib/netstandard2.1/Avro.dll": {
-            "assemblyVersion": "1.12.0.0",
-            "fileVersion": "1.12.0.0"
+            "assemblyVersion": "1.11.0.0",
+            "fileVersion": "1.11.0.0"
           }
         }
       },
@@ -77,7 +82,7 @@
       "Azure.Core.Amqp/1.3.1": {
         "dependencies": {
           "Microsoft.Azure.Amqp": "2.7.0",
-          "System.Memory": "4.5.5",
+          "System.Memory": "4.6.0",
           "System.Memory.Data": "8.0.1"
         },
         "runtime": {
@@ -235,75 +240,102 @@
           }
         }
       },
-      "Confluent.Kafka/2.11.1": {
+      "CloudNative.CloudEvents/2.6.0": {
         "dependencies": {
-          "librdkafka.redist": "2.11.1"
+          "System.Memory": "4.6.0"
         },
         "runtime": {
-          "lib/net8.0/Confluent.Kafka.dll": {
-            "assemblyVersion": "2.11.1.0",
-            "fileVersion": "2.11.1.0"
+          "lib/netstandard2.1/CloudNative.CloudEvents.dll": {
+            "assemblyVersion": "2.6.0.0",
+            "fileVersion": "2.6.0.0"
           }
         }
       },
-      "Confluent.SchemaRegistry/2.11.1": {
+      "CloudNative.CloudEvents.SystemTextJson/2.6.0": {
         "dependencies": {
-          "Confluent.Kafka": "2.11.1",
-          "Microsoft.Extensions.Caching.Memory": "8.0.1",
-          "Newtonsoft.Json": "13.0.4"
+          "CloudNative.CloudEvents": "2.6.0",
+          "System.Text.Json": "8.0.6"
         },
         "runtime": {
-          "lib/net8.0/Confluent.SchemaRegistry.dll": {
-            "assemblyVersion": "2.11.1.0",
-            "fileVersion": "2.11.1.0"
+          "lib/netstandard2.1/CloudNative.CloudEvents.SystemTextJson.dll": {
+            "assemblyVersion": "2.6.0.0",
+            "fileVersion": "2.6.0.0"
           }
         }
       },
-      "Confluent.SchemaRegistry.Serdes.Avro/2.11.1": {
+      "Confluent.Kafka/2.4.0": {
         "dependencies": {
-          "Apache.Avro": "1.12.0",
-          "Confluent.Kafka": "2.11.1",
-          "Confluent.SchemaRegistry": "2.11.1"
+          "System.Memory": "4.6.0",
+          "librdkafka.redist": "2.4.0"
         },
         "runtime": {
-          "lib/net8.0/Confluent.SchemaRegistry.Serdes.Avro.dll": {
-            "assemblyVersion": "2.11.1.0",
-            "fileVersion": "2.11.1.0"
+          "lib/net6.0/Confluent.Kafka.dll": {
+            "assemblyVersion": "2.4.0.0",
+            "fileVersion": "2.4.0.0"
           }
         }
       },
-      "Confluent.SchemaRegistry.Serdes.Protobuf/2.11.1": {
+      "Confluent.SchemaRegistry/2.4.0": {
         "dependencies": {
-          "Confluent.Kafka": "2.11.1",
-          "Confluent.SchemaRegistry": "2.11.1",
-          "Google.Protobuf": "3.36.2",
-          "protobuf-net.Reflection": "3.2.12"
+          "Confluent.Kafka": "2.4.0",
+          "Newtonsoft.Json": "13.0.4",
+          "System.Net.Http": "4.3.4"
         },
         "runtime": {
-          "lib/net8.0/Confluent.SchemaRegistry.Serdes.Protobuf.dll": {
-            "assemblyVersion": "2.11.1.0",
-            "fileVersion": "2.11.1.0"
+          "lib/netstandard2.0/Confluent.SchemaRegistry.dll": {
+            "assemblyVersion": "2.4.0.0",
+            "fileVersion": "2.4.0.0"
           }
         }
       },
-      "Google.Protobuf/3.36.2": {
+      "Confluent.SchemaRegistry.Serdes.Avro/2.4.0": {
+        "dependencies": {
+          "Apache.Avro": "1.11.0",
+          "Confluent.Kafka": "2.4.0",
+          "Confluent.SchemaRegistry": "2.4.0",
+          "System.Net.NameResolution": "4.3.0",
+          "System.Net.Sockets": "4.3.0"
+        },
         "runtime": {
-          "lib/net8.0/Google.Protobuf.dll": {
-            "assemblyVersion": "3.36.2.0",
-            "fileVersion": "3.36.2.0"
+          "lib/netstandard2.0/Confluent.SchemaRegistry.Serdes.Avro.dll": {
+            "assemblyVersion": "2.4.0.0",
+            "fileVersion": "2.4.0.0"
+          }
+        }
+      },
+      "Confluent.SchemaRegistry.Serdes.Protobuf/2.4.0": {
+        "dependencies": {
+          "Confluent.Kafka": "2.4.0",
+          "Confluent.SchemaRegistry": "2.4.0",
+          "Google.Protobuf": "3.34.1",
+          "System.Net.NameResolution": "4.3.0",
+          "System.Net.Sockets": "4.3.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Confluent.SchemaRegistry.Serdes.Protobuf.dll": {
+            "assemblyVersion": "2.4.0.0",
+            "fileVersion": "2.4.0.0"
+          }
+        }
+      },
+      "Google.Protobuf/3.34.1": {
+        "runtime": {
+          "lib/net5.0/Google.Protobuf.dll": {
+            "assemblyVersion": "3.34.1.0",
+            "fileVersion": "3.34.1.0"
           }
         }
       },
       "Grpc.AspNetCore/2.49.0": {
         "dependencies": {
-          "Google.Protobuf": "3.36.2",
+          "Google.Protobuf": "3.34.1",
           "Grpc.AspNetCore.Server.ClientFactory": "2.49.0",
           "Grpc.Tools": "2.78.0"
         }
       },
       "Grpc.AspNetCore.Server/2.49.0": {
         "dependencies": {
-          "Grpc.Net.Common": "2.84.0"
+          "Grpc.Net.Common": "2.80.0"
         },
         "runtime": {
           "lib/net7.0/Grpc.AspNetCore.Server.dll": {
@@ -324,29 +356,29 @@
           }
         }
       },
-      "Grpc.Core.Api/2.84.0": {
+      "Grpc.Core.Api/2.80.0": {
         "runtime": {
           "lib/netstandard2.1/Grpc.Core.Api.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.84.0.0"
+            "fileVersion": "2.66.0.0"
           }
         }
       },
-      "Grpc.Net.Client/2.84.0": {
+      "Grpc.Net.Client/2.80.0": {
         "dependencies": {
-          "Grpc.Net.Common": "2.84.0",
+          "Grpc.Net.Common": "2.80.0",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         },
         "runtime": {
           "lib/net8.0/Grpc.Net.Client.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.84.0.0"
+            "fileVersion": "2.66.0.0"
           }
         }
       },
       "Grpc.Net.ClientFactory/2.49.0": {
         "dependencies": {
-          "Grpc.Net.Client": "2.84.0",
+          "Grpc.Net.Client": "2.80.0",
           "Microsoft.Extensions.Http": "8.0.0"
         },
         "runtime": {
@@ -356,14 +388,14 @@
           }
         }
       },
-      "Grpc.Net.Common/2.84.0": {
+      "Grpc.Net.Common/2.80.0": {
         "dependencies": {
-          "Grpc.Core.Api": "2.84.0"
+          "Grpc.Core.Api": "2.80.0"
         },
         "runtime": {
           "lib/net8.0/Grpc.Net.Common.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.84.0.0"
+            "fileVersion": "2.66.0.0"
           }
         }
       },
@@ -397,13 +429,13 @@
           }
         }
       },
-      "librdkafka.redist/2.11.1": {
+      "librdkafka.redist/2.4.0": {
         "native": {
           "runtimes/win-x86/native/libcrypto-3.dll": {
-            "fileVersion": "3.3.2.0"
+            "fileVersion": "3.0.8.0"
           },
           "runtimes/win-x86/native/libcurl.dll": {
-            "fileVersion": "8.10.1.0"
+            "fileVersion": "7.86.0.0"
           },
           "runtimes/win-x86/native/librdkafka.dll": {
             "fileVersion": "0.0.0.0"
@@ -412,19 +444,19 @@
             "fileVersion": "0.0.0.0"
           },
           "runtimes/win-x86/native/libssl-3.dll": {
-            "fileVersion": "3.3.2.0"
+            "fileVersion": "3.0.8.0"
           },
           "runtimes/win-x86/native/msvcp140.dll": {
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.29.30040.0"
           },
           "runtimes/win-x86/native/vcruntime140.dll": {
-            "fileVersion": "14.40.33816.0"
+            "fileVersion": "14.29.30040.0"
           },
           "runtimes/win-x86/native/zlib1.dll": {
-            "fileVersion": "1.3.1.0"
+            "fileVersion": "1.2.13.0"
           },
           "runtimes/win-x86/native/zstd.dll": {
-            "fileVersion": "1.5.6.0"
+            "fileVersion": "1.5.2.0"
           }
         }
       },
@@ -467,7 +499,7 @@
           "Microsoft.ApplicationInsights.PerfCounterCollector": "2.21.0",
           "Microsoft.ApplicationInsights.WindowsServer": "2.21.0",
           "Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel": "2.21.0",
-          "Microsoft.AspNetCore.Hosting": "2.1.1",
+          "Microsoft.AspNetCore.Hosting": "2.2.0",
           "Microsoft.AspNetCore.Http": "2.3.14",
           "Microsoft.Extensions.Configuration.Json": "8.0.1",
           "Microsoft.Extensions.Logging.ApplicationInsights": "2.21.0",
@@ -543,15 +575,15 @@
           }
         }
       },
-      "Microsoft.AspNet.WebApi.Client/5.2.8": {
+      "Microsoft.AspNet.WebApi.Client/5.2.9": {
         "dependencies": {
           "Newtonsoft.Json": "13.0.4",
           "Newtonsoft.Json.Bson": "1.0.1"
         },
         "runtime": {
           "lib/netstandard2.0/System.Net.Http.Formatting.dll": {
-            "assemblyVersion": "5.2.8.0",
-            "fileVersion": "5.2.34876.0"
+            "assemblyVersion": "5.2.9.0",
+            "fileVersion": "5.2.61129.10"
           }
         }
       },
@@ -581,7 +613,13 @@
           "Microsoft.AspNetCore.Authorization": "2.3.13"
         }
       },
-      "Microsoft.AspNetCore.Hosting/2.1.1": {
+      "Microsoft.AspNetCore.Connections.Abstractions/2.3.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Features": "2.3.12",
+          "System.IO.Pipelines": "8.0.0"
+        }
+      },
+      "Microsoft.AspNetCore.Hosting/2.2.0": {
         "dependencies": {
           "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.14",
           "Microsoft.AspNetCore.Http": "2.3.14",
@@ -681,17 +719,17 @@
           "Microsoft.AspNetCore.Mvc.Core": "2.3.15"
         }
       },
-      "Microsoft.AspNetCore.Mvc.WebApiCompatShim/2.3.15": {
+      "Microsoft.AspNetCore.Mvc.WebApiCompatShim/2.3.0": {
         "dependencies": {
-          "Microsoft.AspNet.WebApi.Client": "5.2.8",
+          "Microsoft.AspNet.WebApi.Client": "5.2.9",
           "Microsoft.AspNetCore.Mvc.Core": "2.3.15",
           "Microsoft.AspNetCore.Mvc.Formatters.Json": "2.3.15",
           "Microsoft.AspNetCore.WebUtilities": "2.3.14"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Mvc.WebApiCompatShim.dll": {
-            "assemblyVersion": "2.3.15.0",
-            "fileVersion": "2.3.15.26321"
+            "assemblyVersion": "2.3.0.0",
+            "fileVersion": "2.3.0.25014"
           }
         }
       },
@@ -712,6 +750,62 @@
       "Microsoft.AspNetCore.Routing.Abstractions/2.3.13": {
         "dependencies": {
           "Microsoft.AspNetCore.Http.Abstractions": "2.3.13"
+        }
+      },
+      "Microsoft.AspNetCore.Server.Kestrel/2.2.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Hosting": "2.2.0",
+          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.6",
+          "Microsoft.AspNetCore.Server.Kestrel.Https": "2.2.0",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets": "2.2.0"
+        }
+      },
+      "Microsoft.AspNetCore.Server.Kestrel.Core/2.3.6": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.14",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.WebUtilities": "2.3.14",
+          "Microsoft.Extensions.Configuration": "8.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "8.0.2",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
+          "Microsoft.Extensions.Options": "8.0.2",
+          "Microsoft.Net.Http.Headers": "2.3.13",
+          "System.Memory": "4.6.0",
+          "System.Numerics.Vectors": "4.6.0",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.0",
+          "System.Security.Cryptography.Cng": "5.0.0",
+          "System.Threading.Tasks.Extensions": "4.6.0"
+        }
+      },
+      "Microsoft.AspNetCore.Server.Kestrel.Https/2.2.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.6"
+        },
+        "runtime": {
+          "lib/netcoreapp2.1/Microsoft.AspNetCore.Server.Kestrel.Https.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.18316"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions/2.3.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Connections.Abstractions": "2.3.0",
+          "System.IO.Pipelines": "8.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions.dll": {
+            "assemblyVersion": "2.3.0.0",
+            "fileVersion": "2.3.0.25014"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets/2.2.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.14",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.0",
+          "Microsoft.Extensions.Options": "8.0.2"
         }
       },
       "Microsoft.AspNetCore.WebUtilities/2.3.14": {
@@ -749,9 +843,9 @@
           "System.Collections.Immutable": "8.0.0",
           "System.Configuration.ConfigurationManager": "8.0.1",
           "System.Diagnostics.DiagnosticSource": "8.0.1",
-          "System.Memory": "4.5.5",
-          "System.Numerics.Vectors": "4.5.0",
-          "System.Runtime.CompilerServices.Unsafe": "6.0.0",
+          "System.Memory": "4.6.0",
+          "System.Numerics.Vectors": "4.6.0",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.0",
           "System.Threading.Tasks.Extensions": "4.6.0",
           "System.ValueTuple": "4.5.0"
         },
@@ -774,36 +868,36 @@
           }
         }
       },
-      "Microsoft.Azure.DurableTask.ApplicationInsights/0.13.2": {
+      "Microsoft.Azure.DurableTask.ApplicationInsights/0.11.0": {
         "dependencies": {
           "Microsoft.ApplicationInsights": "2.23.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9"
         },
         "runtime": {
           "lib/netstandard2.0/DurableTask.ApplicationInsights.dll": {
-            "assemblyVersion": "0.13.0.0",
-            "fileVersion": "0.13.2.54044"
+            "assemblyVersion": "0.11.0.0",
+            "fileVersion": "0.11.0.12085"
           }
         }
       },
-      "Microsoft.Azure.DurableTask.AzureStorage/2.11.3": {
+      "Microsoft.Azure.DurableTask.AzureStorage/2.10.0": {
         "dependencies": {
           "Azure.Data.Tables": "12.11.0",
           "Azure.Storage.Blobs": "12.27.0",
           "Azure.Storage.Queues": "12.24.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
           "System.Linq.Async": "6.0.1"
         },
         "runtime": {
           "lib/netstandard2.0/DurableTask.AzureStorage.dll": {
-            "assemblyVersion": "2.11.0.0",
-            "fileVersion": "2.11.3.54044"
+            "assemblyVersion": "2.10.0.0",
+            "fileVersion": "2.10.0.43371"
           }
         }
       },
-      "Microsoft.Azure.DurableTask.Core/3.11.3": {
+      "Microsoft.Azure.DurableTask.Core/3.10.0": {
         "dependencies": {
           "Castle.Core": "5.2.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
@@ -814,19 +908,19 @@
         },
         "runtime": {
           "lib/netstandard2.0/DurableTask.Core.dll": {
-            "assemblyVersion": "3.11.0.0",
-            "fileVersion": "3.11.3.54044"
+            "assemblyVersion": "3.10.0.0",
+            "fileVersion": "3.10.0.43371"
           }
         }
       },
-      "Microsoft.Azure.DurableTask.Netherite/3.1.2": {
+      "Microsoft.Azure.DurableTask.Netherite/3.1.1": {
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Data.Tables": "12.11.0",
           "Azure.Messaging.EventHubs": "5.12.2",
           "Azure.Messaging.EventHubs.Processor": "5.11.5",
           "Azure.Storage.Blobs": "12.27.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
           "Microsoft.FASTER.Core": "2.6.5",
           "Newtonsoft.Json": "13.0.4",
@@ -835,21 +929,21 @@
         "runtime": {
           "lib/netstandard2.0/DurableTask.Netherite.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.1.2.48510"
+            "fileVersion": "3.1.1.60799"
           }
         }
       },
-      "Microsoft.Azure.DurableTask.Netherite.AzureFunctions/3.1.2": {
+      "Microsoft.Azure.DurableTask.Netherite.AzureFunctions/3.1.1": {
         "dependencies": {
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
-          "Microsoft.Azure.DurableTask.Netherite": "3.1.2",
-          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.21.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
+          "Microsoft.Azure.DurableTask.Netherite": "3.1.1",
+          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.15.3",
           "System.Text.Json": "8.0.6"
         },
         "runtime": {
           "lib/net6.0/DurableTask.Netherite.AzureFunctions.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.1.2.48510"
+            "fileVersion": "3.1.1.60799"
           }
         }
       },
@@ -865,6 +959,17 @@
           "lib/net8.0/Microsoft.Azure.Functions.Extensions.Connector.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.26519"
+          }
+        }
+      },
+      "Microsoft.Azure.Functions.Extensions.Dapr.Core/1.0.1": {
+        "dependencies": {
+          "System.Text.Json": "8.0.6"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.Azure.Functions.Extensions.Dapr.Core.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
           }
         }
       },
@@ -927,8 +1032,8 @@
         "dependencies": {
           "Microsoft.Extensions.Primitives": "8.0.0",
           "System.Buffers": "4.6.0",
-          "System.Memory": "4.5.5",
-          "System.Runtime.CompilerServices.Unsafe": "6.0.0"
+          "System.Memory": "4.6.0",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.0"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Azure.SignalR.Protocols.dll": {
@@ -940,7 +1045,7 @@
       "Microsoft.Azure.SignalR.Serverless.Protocols/1.11.1": {
         "dependencies": {
           "Newtonsoft.Json": "13.0.4",
-          "System.Memory": "4.5.5"
+          "System.Memory": "4.6.0"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Azure.SignalR.Serverless.Protocols.dll": {
@@ -1025,50 +1130,64 @@
           }
         }
       },
-      "Microsoft.Azure.WebJobs.Extensions.DurableTask/3.21.0": {
+      "Microsoft.Azure.WebJobs.Extensions.Dapr/1.0.1": {
+        "dependencies": {
+          "CloudNative.CloudEvents": "2.6.0",
+          "CloudNative.CloudEvents.SystemTextJson": "2.6.0",
+          "Microsoft.AspNet.WebApi.Client": "5.2.9",
+          "Microsoft.AspNetCore.Routing": "2.3.14",
+          "Microsoft.AspNetCore.Server.Kestrel": "2.2.0",
+          "Microsoft.Azure.Functions.Extensions.Dapr.Core": "1.0.1",
+          "Microsoft.Azure.WebJobs": "3.0.45",
+          "Microsoft.Extensions.Http": "8.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.Azure.WebJobs.Extensions.Dapr.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Microsoft.Azure.WebJobs.Extensions.DurableTask/3.15.3": {
         "dependencies": {
           "Azure.Identity": "1.17.1",
-          "Microsoft.AspNetCore.Mvc.WebApiCompatShim": "2.3.15",
-          "Microsoft.AspNetCore.WebUtilities": "2.3.14",
-          "Microsoft.Azure.DurableTask.ApplicationInsights": "0.13.2",
-          "Microsoft.Azure.DurableTask.AzureStorage": "2.11.3",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.AspNetCore.Mvc.WebApiCompatShim": "2.3.0",
+          "Microsoft.Azure.DurableTask.ApplicationInsights": "0.11.0",
+          "Microsoft.Azure.DurableTask.AzureStorage": "2.10.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Azure.WebJobs": "3.0.45",
           "Microsoft.Azure.WebJobs.Extensions.DurableTask.Analyzers": "0.5.0",
           "Microsoft.Azure.WebJobs.Extensions.Rpc": "3.0.39",
-          "Microsoft.DurableTask.LargePayloadPurge.Abstractions": "1.28.0",
           "Microsoft.Extensions.Azure": "1.13.1"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Azure.WebJobs.Extensions.DurableTask.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.21.0.0"
+            "fileVersion": "3.15.3.0"
           }
         }
       },
       "Microsoft.Azure.WebJobs.Extensions.DurableTask.Analyzers/0.5.0": {},
-      "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged/1.12.0": {
+      "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged/1.10.2": {
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0",
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0",
           "Grpc.Tools": "2.78.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
-          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.21.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
+          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.15.3",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
-          "Microsoft.DurableTask.AzureManagedBackend": "1.12.0",
-          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.28.0",
-          "Microsoft.DurableTask.LargePayloadPurge.Abstractions": "1.28.0",
+          "Microsoft.DurableTask.AzureManagedBackend": "1.10.2",
+          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.25.0",
           "Microsoft.Extensions.Hosting.Abstractions": "8.0.1",
-          "System.Text.Encodings.Web": "8.0.0",
           "System.Text.Json": "8.0.6",
           "System.Threading.Channels": "8.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged.dll": {
-            "assemblyVersion": "1.12.0.0",
-            "fileVersion": "1.12.0.37760"
+            "assemblyVersion": "1.10.0.0",
+            "fileVersion": "1.10.2.50938"
           }
         }
       },
@@ -1102,10 +1221,10 @@
       },
       "Microsoft.Azure.WebJobs.Extensions.Http/3.2.1": {
         "dependencies": {
-          "Microsoft.AspNet.WebApi.Client": "5.2.8",
+          "Microsoft.AspNet.WebApi.Client": "5.2.9",
           "Microsoft.AspNetCore.Http": "2.3.14",
           "Microsoft.AspNetCore.Mvc.Formatters.Json": "2.3.15",
-          "Microsoft.AspNetCore.Mvc.WebApiCompatShim": "2.3.15",
+          "Microsoft.AspNetCore.Mvc.WebApiCompatShim": "2.3.0",
           "Microsoft.AspNetCore.Routing": "2.3.14",
           "Microsoft.Azure.WebJobs": "3.0.45"
         },
@@ -1116,20 +1235,20 @@
           }
         }
       },
-      "Microsoft.Azure.WebJobs.Extensions.Kafka/4.3.3": {
+      "Microsoft.Azure.WebJobs.Extensions.Kafka/4.3.2": {
         "dependencies": {
-          "Confluent.Kafka": "2.11.1",
-          "Confluent.SchemaRegistry": "2.11.1",
-          "Confluent.SchemaRegistry.Serdes.Avro": "2.11.1",
-          "Confluent.SchemaRegistry.Serdes.Protobuf": "2.11.1",
+          "Confluent.Kafka": "2.4.0",
+          "Confluent.SchemaRegistry": "2.4.0",
+          "Confluent.SchemaRegistry.Serdes.Avro": "2.4.0",
+          "Confluent.SchemaRegistry.Serdes.Protobuf": "2.4.0",
           "Microsoft.Azure.WebJobs": "3.0.45",
           "System.Diagnostics.DiagnosticSource": "8.0.1",
           "System.Threading.Channels": "8.0.0"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Azure.WebJobs.Extensions.Kafka.dll": {
-            "assemblyVersion": "4.3.3.0",
-            "fileVersion": "4.3.3.0"
+            "assemblyVersion": "4.3.2.0",
+            "fileVersion": "4.3.2.0"
           }
         }
       },
@@ -1213,7 +1332,7 @@
       "Microsoft.Azure.WebJobs.Extensions.ServiceBus/5.17.0": {
         "dependencies": {
           "Azure.Messaging.ServiceBus": "7.20.1",
-          "Google.Protobuf": "3.36.2",
+          "Google.Protobuf": "3.34.1",
           "Microsoft.Azure.WebJobs": "3.0.45",
           "Microsoft.Azure.WebJobs.Extensions.Rpc": "3.0.39",
           "Microsoft.Extensions.Azure": "1.13.1"
@@ -1467,153 +1586,139 @@
           }
         }
       },
-      "Microsoft.DurableTask.Abstractions/1.28.0": {
+      "Microsoft.DurableTask.Abstractions/1.25.0": {
         "dependencies": {
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "System.Collections.Immutable": "8.0.0",
           "System.Text.Json": "8.0.6"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.DurableTask.Abstractions.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.AzureManagedBackend/1.12.0": {
+      "Microsoft.DurableTask.AzureManagedBackend/1.10.2": {
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
-          "Microsoft.DurableTask.AzureManagedBackend.Protobuf": "1.12.0",
-          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.28.0",
-          "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged": "1.12.0",
-          "Microsoft.DurableTask.LargePayloadPurge.Abstractions": "1.28.0",
+          "Microsoft.DurableTask.AzureManagedBackend.Protobuf": "1.10.2",
+          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.25.0",
+          "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged": "1.10.2",
           "Microsoft.Extensions.Hosting.Abstractions": "8.0.1",
           "System.Text.Json": "8.0.6",
           "System.Threading.Channels": "8.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.AzureManagedBackend.dll": {
-            "assemblyVersion": "1.12.0.0",
-            "fileVersion": "1.12.0.37760"
+            "assemblyVersion": "1.10.0.0",
+            "fileVersion": "1.10.2.50938"
           }
         }
       },
-      "Microsoft.DurableTask.AzureManagedBackend.Protobuf/1.12.0": {
+      "Microsoft.DurableTask.AzureManagedBackend.Protobuf/1.10.2": {
         "dependencies": {
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0"
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.AzureManagedBackend.Protobuf.dll": {
-            "assemblyVersion": "1.12.0.0",
-            "fileVersion": "1.12.0.37760"
+            "assemblyVersion": "1.10.0.0",
+            "fileVersion": "1.10.2.50938"
           }
         }
       },
-      "Microsoft.DurableTask.Client/1.28.0": {
+      "Microsoft.DurableTask.Client/1.25.0": {
         "dependencies": {
-          "Microsoft.DurableTask.Abstractions": "1.28.0",
+          "Microsoft.DurableTask.Abstractions": "1.25.0",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.DurableTask.Client.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.Client.Grpc/1.28.0": {
+      "Microsoft.DurableTask.Client.Grpc/1.25.0": {
         "dependencies": {
-          "Microsoft.DurableTask.Client": "1.28.0",
-          "Microsoft.DurableTask.Grpc": "1.28.0",
+          "Microsoft.DurableTask.Client": "1.25.0",
+          "Microsoft.DurableTask.Grpc": "1.25.0",
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.Client.Grpc.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.Extensions.AzureBlobPayloads/1.28.0": {
+      "Microsoft.DurableTask.Extensions.AzureBlobPayloads/1.25.0": {
         "dependencies": {
           "Azure.Storage.Blobs": "12.27.0",
-          "Grpc.Net.Client": "2.84.0",
-          "Microsoft.DurableTask.Abstractions": "1.28.0",
-          "Microsoft.DurableTask.Client": "1.28.0",
-          "Microsoft.DurableTask.Client.Grpc": "1.28.0",
-          "Microsoft.DurableTask.LargePayloadPurge.Abstractions": "1.28.0",
-          "Microsoft.DurableTask.Worker": "1.28.0",
-          "Microsoft.DurableTask.Worker.Grpc": "1.28.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Grpc.Net.Client": "2.80.0",
+          "Microsoft.DurableTask.Abstractions": "1.25.0",
+          "Microsoft.DurableTask.Client": "1.25.0",
+          "Microsoft.DurableTask.Client.Grpc": "1.25.0",
+          "Microsoft.DurableTask.Worker": "1.25.0",
+          "Microsoft.DurableTask.Worker.Grpc": "1.25.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.Extensions.AzureBlobPayloads.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged/1.12.0": {
+      "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged/1.10.2": {
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.9",
-          "Microsoft.DurableTask.AzureManagedBackend.Protobuf": "1.12.0",
-          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.28.0",
-          "Microsoft.DurableTask.LargePayloadPurge.Abstractions": "1.28.0",
+          "Microsoft.DurableTask.AzureManagedBackend.Protobuf": "1.10.2",
+          "Microsoft.DurableTask.Extensions.AzureBlobPayloads": "1.25.0",
           "Microsoft.Extensions.Hosting.Abstractions": "8.0.1",
           "System.Text.Json": "8.0.6",
           "System.Threading.Channels": "8.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged.dll": {
-            "assemblyVersion": "1.12.0.0",
-            "fileVersion": "1.12.0.37760"
+            "assemblyVersion": "1.10.0.0",
+            "fileVersion": "1.10.2.50938"
           }
         }
       },
-      "Microsoft.DurableTask.Grpc/1.28.0": {
+      "Microsoft.DurableTask.Grpc/1.25.0": {
         "dependencies": {
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0"
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.Grpc.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.LargePayloadPurge.Abstractions/1.28.0": {
-        "dependencies": {
-          "Microsoft.DurableTask.Client": "1.28.0"
-        },
-        "runtime": {
-          "lib/netstandard2.0/Microsoft.DurableTask.LargePayloadPurge.Abstractions.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
-          }
-        }
-      },
-      "Microsoft.DurableTask.SqlServer/1.9.0": {
+      "Microsoft.DurableTask.SqlServer/1.8.1": {
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
           "Microsoft.Data.SqlClient": "5.2.2",
           "Microsoft.IdentityModel.JsonWebTokens": "8.14.0",
           "SemanticVersion": "2.1.0",
@@ -1622,26 +1727,26 @@
         },
         "runtime": {
           "lib/net8.0/DurableTask.SqlServer.dll": {
-            "assemblyVersion": "1.9.0.0",
-            "fileVersion": "1.9.0.54905"
+            "assemblyVersion": "1.8.0.0",
+            "fileVersion": "1.8.1.34310"
           }
         }
       },
-      "Microsoft.DurableTask.SqlServer.AzureFunctions/1.9.0": {
+      "Microsoft.DurableTask.SqlServer.AzureFunctions/1.8.1": {
         "dependencies": {
-          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.21.0",
-          "Microsoft.DurableTask.SqlServer": "1.9.0"
+          "Microsoft.Azure.WebJobs.Extensions.DurableTask": "3.15.3",
+          "Microsoft.DurableTask.SqlServer": "1.8.1"
         },
         "runtime": {
           "lib/net8.0/DurableTask.SqlServer.AzureFunctions.dll": {
-            "assemblyVersion": "1.9.0.0",
-            "fileVersion": "1.9.0.54905"
+            "assemblyVersion": "1.8.0.0",
+            "fileVersion": "1.8.1.34310"
           }
         }
       },
-      "Microsoft.DurableTask.Worker/1.28.0": {
+      "Microsoft.DurableTask.Worker/1.25.0": {
         "dependencies": {
-          "Microsoft.DurableTask.Abstractions": "1.28.0",
+          "Microsoft.DurableTask.Abstractions": "1.25.0",
           "Microsoft.Extensions.Caching.Memory": "8.0.1",
           "Microsoft.Extensions.Hosting.Abstractions": "8.0.1",
           "Microsoft.Extensions.Options": "8.0.2",
@@ -1649,24 +1754,24 @@
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.DurableTask.Worker.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
-      "Microsoft.DurableTask.Worker.Grpc/1.28.0": {
+      "Microsoft.DurableTask.Worker.Grpc/1.25.0": {
         "dependencies": {
-          "Google.Protobuf": "3.36.2",
-          "Grpc.Net.Client": "2.84.0",
-          "Microsoft.Azure.DurableTask.Core": "3.11.3",
-          "Microsoft.DurableTask.Abstractions": "1.28.0",
-          "Microsoft.DurableTask.Grpc": "1.28.0",
-          "Microsoft.DurableTask.Worker": "1.28.0"
+          "Google.Protobuf": "3.34.1",
+          "Grpc.Net.Client": "2.80.0",
+          "Microsoft.Azure.DurableTask.Core": "3.10.0",
+          "Microsoft.DurableTask.Abstractions": "1.25.0",
+          "Microsoft.DurableTask.Grpc": "1.25.0",
+          "Microsoft.DurableTask.Worker": "1.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.DurableTask.Worker.Grpc.dll": {
-            "assemblyVersion": "1.28.0.0",
-            "fileVersion": "1.28.0.51747"
+            "assemblyVersion": "1.25.0.0",
+            "fileVersion": "1.25.0.33373"
           }
         }
       },
@@ -1685,7 +1790,7 @@
           "Microsoft.Extensions.Configuration": "8.0.0",
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
           "Microsoft.Extensions.Configuration.Binder": "8.0.2",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2"
@@ -1705,7 +1810,7 @@
       "Microsoft.Extensions.Caching.Memory/8.0.1": {
         "dependencies": {
           "Microsoft.Extensions.Caching.Abstractions": "8.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2",
           "Microsoft.Extensions.Primitives": "8.0.0"
@@ -1796,7 +1901,7 @@
       },
       "Microsoft.Extensions.DependencyInjection/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.dll": {
@@ -1805,11 +1910,11 @@
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.22": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.1": {
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2226.52218"
+            "fileVersion": "9.0.124.61010"
           }
         }
       },
@@ -1836,7 +1941,7 @@
       },
       "Microsoft.Extensions.Diagnostics.Abstractions/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Options": "8.0.2"
         },
         "runtime": {
@@ -1870,7 +1975,7 @@
           "Microsoft.Extensions.Configuration.Json": "8.0.1",
           "Microsoft.Extensions.Configuration.UserSecrets": "8.0.1",
           "Microsoft.Extensions.DependencyInjection": "8.0.1",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Diagnostics": "8.0.1",
           "Microsoft.Extensions.FileProviders.Abstractions": "8.0.0",
           "Microsoft.Extensions.FileProviders.Physical": "8.0.0",
@@ -1894,7 +1999,7 @@
       "Microsoft.Extensions.Hosting.Abstractions/8.0.1": {
         "dependencies": {
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Diagnostics.Abstractions": "8.0.1",
           "Microsoft.Extensions.FileProviders.Abstractions": "8.0.0",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
@@ -1909,7 +2014,7 @@
       "Microsoft.Extensions.Http/8.0.0": {
         "dependencies": {
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Diagnostics": "8.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
@@ -1931,7 +2036,7 @@
       },
       "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
@@ -1957,7 +2062,7 @@
           "Microsoft.Extensions.Configuration": "8.0.0",
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
           "Microsoft.Extensions.Configuration.Binder": "8.0.2",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2",
@@ -1972,7 +2077,7 @@
       },
       "Microsoft.Extensions.Logging.Console/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Logging.Configuration": "8.0.1",
@@ -1987,7 +2092,7 @@
       },
       "Microsoft.Extensions.Logging.Debug/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         },
@@ -2000,7 +2105,7 @@
       },
       "Microsoft.Extensions.Logging.EventLog/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2",
@@ -2015,7 +2120,7 @@
       },
       "Microsoft.Extensions.Logging.EventSource/8.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Logging": "8.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
           "Microsoft.Extensions.Options": "8.0.2",
@@ -2038,7 +2143,7 @@
       },
       "Microsoft.Extensions.Options/8.0.2": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Primitives": "8.0.0"
         },
         "runtime": {
@@ -2052,7 +2157,7 @@
         "dependencies": {
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0",
           "Microsoft.Extensions.Configuration.Binder": "8.0.2",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.22",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.1",
           "Microsoft.Extensions.Options": "8.0.2",
           "Microsoft.Extensions.Primitives": "8.0.0"
         }
@@ -2062,7 +2167,7 @@
         "dependencies": {
           "Microsoft.Extensions.Logging": "8.0.1",
           "System.Interactive.Async": "6.0.1",
-          "System.Runtime.CompilerServices.Unsafe": "6.0.0"
+          "System.Runtime.CompilerServices.Unsafe": "6.1.0"
         },
         "runtime": {
           "lib/net7.0/FASTER.core.dll": {
@@ -2309,12 +2414,12 @@
       "MySql.Data/9.0.0": {
         "dependencies": {
           "BouncyCastle.Cryptography": "2.7.0",
-          "Google.Protobuf": "3.36.2",
+          "Google.Protobuf": "3.34.1",
           "K4os.Compression.LZ4.Streams": "1.3.8",
           "System.Buffers": "4.6.0",
           "System.Configuration.ConfigurationManager": "8.0.1",
           "System.Diagnostics.DiagnosticSource": "8.0.1",
-          "System.Runtime.CompilerServices.Unsafe": "6.0.0",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.0",
           "System.Runtime.Loader": "4.3.0",
           "System.Security.Permissions": "8.0.0",
           "System.Text.Encoding.CodePages": "8.0.0",
@@ -2424,31 +2529,9 @@
           }
         }
       },
-      "protobuf-net.Core/3.2.12": {
-        "dependencies": {
-          "System.Collections.Immutable": "8.0.0"
-        },
-        "runtime": {
-          "lib/net6.0/protobuf-net.Core.dll": {
-            "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.2.12.9385"
-          }
-        }
-      },
-      "protobuf-net.Reflection/3.2.12": {
-        "dependencies": {
-          "protobuf-net.Core": "3.2.12"
-        },
-        "runtime": {
-          "lib/netstandard2.0/protobuf-net.Reflection.dll": {
-            "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.2.12.9385"
-          }
-        }
-      },
       "RabbitMQ.Client/6.8.1": {
         "dependencies": {
-          "System.Memory": "4.5.5",
+          "System.Memory": "4.6.0",
           "System.Threading.Channels": "8.0.0"
         },
         "runtime": {
@@ -2669,11 +2752,11 @@
           }
         }
       },
-      "System.CodeDom/8.0.0": {
+      "System.CodeDom/4.4.0": {
         "runtime": {
-          "lib/net8.0/System.CodeDom.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+          "lib/netstandard2.0/System.CodeDom.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.6.25519.3"
           }
         }
       },
@@ -2991,7 +3074,7 @@
           "System.Threading": "4.3.0"
         }
       },
-      "System.Memory/4.5.5": {},
+      "System.Memory/4.6.0": {},
       "System.Memory.Data/8.0.1": {
         "runtime": {
           "lib/net8.0/System.Memory.Data.dll": {
@@ -3076,7 +3159,7 @@
           "runtime.win.System.Net.Sockets": "4.3.0"
         }
       },
-      "System.Numerics.Vectors/4.5.0": {},
+      "System.Numerics.Vectors/4.6.0": {},
       "System.ObjectModel/4.3.0": {
         "dependencies": {
           "System.Collections": "4.3.0",
@@ -3243,7 +3326,7 @@
           }
         }
       },
-      "System.Runtime.CompilerServices.Unsafe/6.0.0": {},
+      "System.Runtime.CompilerServices.Unsafe/6.1.0": {},
       "System.Runtime.Extensions/4.3.0": {
         "dependencies": {
           "Microsoft.NETCore.Platforms": "3.1.9",
@@ -3316,19 +3399,9 @@
           "runtime.native.System.Security.Cryptography.OpenSsl": "4.3.2"
         }
       },
-      "System.Security.Cryptography.Cng/4.3.0": {
+      "System.Security.Cryptography.Cng/5.0.0": {
         "dependencies": {
-          "Microsoft.NETCore.Platforms": "3.1.9",
-          "System.IO": "4.3.0",
-          "System.Resources.ResourceManager": "4.3.0",
-          "System.Runtime": "4.3.1",
-          "System.Runtime.Extensions": "4.3.0",
-          "System.Runtime.Handles": "4.3.0",
-          "System.Runtime.InteropServices": "4.3.0",
-          "System.Security.Cryptography.Algorithms": "4.3.0",
-          "System.Security.Cryptography.Encoding": "4.3.0",
-          "System.Security.Cryptography.Primitives": "4.3.0",
-          "System.Text.Encoding": "4.3.0"
+          "System.Formats.Asn1": "6.0.1"
         }
       },
       "System.Security.Cryptography.Csp/4.3.0": {
@@ -3417,7 +3490,7 @@
           "System.Runtime.InteropServices": "4.3.0",
           "System.Runtime.Numerics": "4.3.0",
           "System.Security.Cryptography.Algorithms": "4.3.0",
-          "System.Security.Cryptography.Cng": "4.3.0",
+          "System.Security.Cryptography.Cng": "5.0.0",
           "System.Security.Cryptography.Csp": "4.3.0",
           "System.Security.Cryptography.Encoding": "4.3.0",
           "System.Security.Cryptography.OpenSsl": "4.3.0",
@@ -3595,12 +3668,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "Apache.Avro/1.12.0": {
+    "Apache.Avro/1.11.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-gFFnQ8j91zdbs5QvGo79139WnLpQB4rPbDx2Bnr664uBMSGhh422QsHd89Vv7WyT0+eT7qPL+6rZlnyor3aATw==",
-      "path": "apache.avro/1.12.0",
-      "hashPath": "apache.avro.1.12.0.nupkg.sha512"
+      "sha512": "sha512-JpBxUTE/JeVt9yugkIiu0N+FHl+SIihDjs4VZsGFmlZM42nntj2QB8nAdj5yu8LOla54pSAQqdqHcxPa458KWQ==",
+      "path": "apache.avro/1.11.0",
+      "hashPath": "apache.avro.1.11.0.nupkg.sha512"
     },
     "Azure.Core/1.50.0": {
       "type": "package",
@@ -3700,40 +3773,54 @@
       "path": "castle.core/5.2.1",
       "hashPath": "castle.core.5.2.1.nupkg.sha512"
     },
-    "Confluent.Kafka/2.11.1": {
+    "CloudNative.CloudEvents/2.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IV06YJSTsBvl4T282qlUADqQa5OPQOnZ+/+mQ8k0wVJy/GSjfFINamUk4zs/PtZ5+NpRdS5VHuQP7bJaTr9RBQ==",
-      "path": "confluent.kafka/2.11.1",
-      "hashPath": "confluent.kafka.2.11.1.nupkg.sha512"
+      "sha512": "sha512-VIcb3tQZcluVEqO6yhnFIpMaPYq5Ime1JbqxLeGPZ+CqeVDOZTBGAtOGQPgfadv2tZFU7+jZqcX0Oplrs7oR7w==",
+      "path": "cloudnative.cloudevents/2.6.0",
+      "hashPath": "cloudnative.cloudevents.2.6.0.nupkg.sha512"
     },
-    "Confluent.SchemaRegistry/2.11.1": {
+    "CloudNative.CloudEvents.SystemTextJson/2.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-U8+hAp61TLgH0RM/JvvMdQq3x8ScLkmofX9l3I05tuQreT0fk6+iBvs/h2N/IQDgQtq/iNLgpiEFpNjoHjotAA==",
-      "path": "confluent.schemaregistry/2.11.1",
-      "hashPath": "confluent.schemaregistry.2.11.1.nupkg.sha512"
+      "sha512": "sha512-pDrmaQqFYhVOHsg5LpAsLbiL5jd67RWilN0854gM5RbUkAOVWSZTT3m2F8HnVsjq22YfZrwuOkDaLBYFOjiFZQ==",
+      "path": "cloudnative.cloudevents.systemtextjson/2.6.0",
+      "hashPath": "cloudnative.cloudevents.systemtextjson.2.6.0.nupkg.sha512"
     },
-    "Confluent.SchemaRegistry.Serdes.Avro/2.11.1": {
+    "Confluent.Kafka/2.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-JEh6zmdwDanp2DQbAh16rkGp1pI4IyPB9S2BJAAgg/qf3pOeMG/vJR15IR8n7RUa+sP0IuV/vqRFLC4y4hotCQ==",
-      "path": "confluent.schemaregistry.serdes.avro/2.11.1",
-      "hashPath": "confluent.schemaregistry.serdes.avro.2.11.1.nupkg.sha512"
+      "sha512": "sha512-3xrE8SUSLN10klkDaXFBAiXxTc+2wMffvjcZ3RUyvOo2ckaRJZ3dY7yjs6R7at7+tjUiuq2OlyTiEaV6G9zFHA==",
+      "path": "confluent.kafka/2.4.0",
+      "hashPath": "confluent.kafka.2.4.0.nupkg.sha512"
     },
-    "Confluent.SchemaRegistry.Serdes.Protobuf/2.11.1": {
+    "Confluent.SchemaRegistry/2.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-DXW8zTkhB4KTU1DxVf960RuDzfq+LeX1LW2tjppOENJkvUsEZWWdg3haUYdefQe2pa6O+6YcmRXBhgyNiMV1fQ==",
-      "path": "confluent.schemaregistry.serdes.protobuf/2.11.1",
-      "hashPath": "confluent.schemaregistry.serdes.protobuf.2.11.1.nupkg.sha512"
+      "sha512": "sha512-NBIPOvVjvmaSdWUf+J8igmtGRJmsVRiI5CwHdmuz+zATawLFgxDNJxJPhpYYLJnLk504wrjAy8JmeWjkHbiqNA==",
+      "path": "confluent.schemaregistry/2.4.0",
+      "hashPath": "confluent.schemaregistry.2.4.0.nupkg.sha512"
     },
-    "Google.Protobuf/3.36.2": {
+    "Confluent.SchemaRegistry.Serdes.Avro/2.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Ci1q1iJg74qAE5riTA2FbMS0wPbpruPQI/JQ9DrAsRo2VsSxgt1e/pmxGxgrci+pXJEgrSYg2vPl8rrStZkclQ==",
-      "path": "google.protobuf/3.36.2",
-      "hashPath": "google.protobuf.3.36.2.nupkg.sha512"
+      "sha512": "sha512-89xbRmZhmxl7JdXeeAIkv8AwQsun7koARMHIgiWIMDMfVgmyNYpWlQK41XEyZ/8kIV/HUQuEtZZLYh23glbpdA==",
+      "path": "confluent.schemaregistry.serdes.avro/2.4.0",
+      "hashPath": "confluent.schemaregistry.serdes.avro.2.4.0.nupkg.sha512"
+    },
+    "Confluent.SchemaRegistry.Serdes.Protobuf/2.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-RC128zwUo081k+BQeIVA7CMBrsjhZ6lIOsyY8dL2IuXlekhZF5zsUSo32vgjrxUJvC1i2eY2ZZRfBYz82tJN4g==",
+      "path": "confluent.schemaregistry.serdes.protobuf/2.4.0",
+      "hashPath": "confluent.schemaregistry.serdes.protobuf.2.4.0.nupkg.sha512"
+    },
+    "Google.Protobuf/3.34.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-212vdYxRuVopGE5bess6Jg5oXWyizA6hcLPTI7G+qA4PthQEvfeof3njT+7VSY5v/+O0P22xTydiP5fSJJpGEA==",
+      "path": "google.protobuf/3.34.1",
+      "hashPath": "google.protobuf.3.34.1.nupkg.sha512"
     },
     "Grpc.AspNetCore/2.49.0": {
       "type": "package",
@@ -3756,19 +3843,19 @@
       "path": "grpc.aspnetcore.server.clientfactory/2.49.0",
       "hashPath": "grpc.aspnetcore.server.clientfactory.2.49.0.nupkg.sha512"
     },
-    "Grpc.Core.Api/2.84.0": {
+    "Grpc.Core.Api/2.80.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-p2SOMl6q/GZ4/5MLkgboC/z55g4zKUEruRn/g46QgppjQBVnsLZVBU/9VO7n60ll38G3Eo8Zu9b7x+W01GKFVg==",
-      "path": "grpc.core.api/2.84.0",
-      "hashPath": "grpc.core.api.2.84.0.nupkg.sha512"
+      "sha512": "sha512-i/8s+MOrYa6n7BmZ5bilcbHk+EMJDQHm2MKLhwGAT+urQqlZ6cpjvSivYvuULjebuX+UKieLYZbLRCmVQxFRkw==",
+      "path": "grpc.core.api/2.80.0",
+      "hashPath": "grpc.core.api.2.80.0.nupkg.sha512"
     },
-    "Grpc.Net.Client/2.84.0": {
+    "Grpc.Net.Client/2.80.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-My6Fms2YCyAbihTBZZ3kLS39iTY2pkMAzGDBTC6XhPOujg70eB07AEJ7tPiW3tZ70bhFzHcc3+d4j3DaIPF3aA==",
-      "path": "grpc.net.client/2.84.0",
-      "hashPath": "grpc.net.client.2.84.0.nupkg.sha512"
+      "sha512": "sha512-I1Aa24nTRMHqx0pmQfvthFsOpejquDjiJV6092KBqjw6EEr3wA9CMXlrdkoEgHartOiJrpKyZiQRl7n0NVlfBg==",
+      "path": "grpc.net.client/2.80.0",
+      "hashPath": "grpc.net.client.2.80.0.nupkg.sha512"
     },
     "Grpc.Net.ClientFactory/2.49.0": {
       "type": "package",
@@ -3777,12 +3864,12 @@
       "path": "grpc.net.clientfactory/2.49.0",
       "hashPath": "grpc.net.clientfactory.2.49.0.nupkg.sha512"
     },
-    "Grpc.Net.Common/2.84.0": {
+    "Grpc.Net.Common/2.80.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-DPxm/H8G/lDRrz997wM0M2zN/PGqVeZKDakhBbtABEbv6WIW4HI9g3BvntBQT6ZUROuGacMzfyyF9e5kiTVFfQ==",
-      "path": "grpc.net.common/2.84.0",
-      "hashPath": "grpc.net.common.2.84.0.nupkg.sha512"
+      "sha512": "sha512-E2ERsx+9IXlry4yjBl8btx0XMIKzymGNSvX5jmBS/uSwYyYDoKIDcIREyLqFLvd8vcJdcoRlycpvn9YRXutFpQ==",
+      "path": "grpc.net.common/2.80.0",
+      "hashPath": "grpc.net.common.2.80.0.nupkg.sha512"
     },
     "Grpc.Tools/2.78.0": {
       "type": "package",
@@ -3812,12 +3899,12 @@
       "path": "k4os.hash.xxhash/1.0.8",
       "hashPath": "k4os.hash.xxhash.1.0.8.nupkg.sha512"
     },
-    "librdkafka.redist/2.11.1": {
+    "librdkafka.redist/2.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-fgzBgvnvDPyQ+VbGDs4piz7TYv2Gaz9niYv/ztwMoAQ+uyk0wTYR1NmyIKSN8JsE4hr5JHhDccSSNnbAFZQhBA==",
-      "path": "librdkafka.redist/2.11.1",
-      "hashPath": "librdkafka.redist.2.11.1.nupkg.sha512"
+      "sha512": "sha512-uqi1sNe0LEV50pYXZ3mYNJfZFF1VmsZ6m8wbpWugAAPOzOcX8FJP5FOhLMoUKVFiuenBH2v8zVBht7f1RCs3rA==",
+      "path": "librdkafka.redist/2.4.0",
+      "hashPath": "librdkafka.redist.2.4.0.nupkg.sha512"
     },
     "MessagePack/2.5.307": {
       "type": "package",
@@ -3882,12 +3969,12 @@
       "path": "microsoft.applicationinsights.windowsserver.telemetrychannel/2.21.0",
       "hashPath": "microsoft.applicationinsights.windowsserver.telemetrychannel.2.21.0.nupkg.sha512"
     },
-    "Microsoft.AspNet.WebApi.Client/5.2.8": {
+    "Microsoft.AspNet.WebApi.Client/5.2.9": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-dkGLm30CxLieMlUO+oQpJw77rDs0IIx/w3lIHsp+8X94HXCsUfLYuFmlZPsQDItC0O2l1ZlWeKLkZX7ZiNRekw==",
-      "path": "microsoft.aspnet.webapi.client/5.2.8",
-      "hashPath": "microsoft.aspnet.webapi.client.5.2.8.nupkg.sha512"
+      "sha512": "sha512-cuVhPjjNMSEFpKXweMNBbsG4RUFuuZpFBm8tSyw309U9JEjcnbB6n3EPb4xwgcy9bJ38ctIbv5G8zXUBhlrPWw==",
+      "path": "microsoft.aspnet.webapi.client/5.2.9",
+      "hashPath": "microsoft.aspnet.webapi.client.5.2.9.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Authentication.Abstractions/2.3.13": {
       "type": "package",
@@ -3917,12 +4004,19 @@
       "path": "microsoft.aspnetcore.authorization.policy/2.3.14",
       "hashPath": "microsoft.aspnetcore.authorization.policy.2.3.14.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Hosting/2.1.1": {
+    "Microsoft.AspNetCore.Connections.Abstractions/2.3.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MqYc0DUxrhAPnb5b4HFspxsoJT+gJlLsliSxIgovf4BsbmpaXQId0/pDiVzLuEbmks2w1/lRfY8w0lQOuK1jQQ==",
-      "path": "microsoft.aspnetcore.hosting/2.1.1",
-      "hashPath": "microsoft.aspnetcore.hosting.2.1.1.nupkg.sha512"
+      "sha512": "sha512-ULFSa+/L+WiAHVlIFHyg0OmHChU9Hx+K+xnt0hbIU5XmT1EGy0pNDx23QAzDtAy9jxQrTG6MX0MdvMeU4D4c7w==",
+      "path": "microsoft.aspnetcore.connections.abstractions/2.3.0",
+      "hashPath": "microsoft.aspnetcore.connections.abstractions.2.3.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Hosting/2.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7t4RbUGugpHtQmzAkc9fpDdYJg6t/jcB2VVnjensVYbZFnLDU8pNrG0hrekk1DQG7P2UzpSqKLzDsFF0/lkkbw==",
+      "path": "microsoft.aspnetcore.hosting/2.2.0",
+      "hashPath": "microsoft.aspnetcore.hosting.2.2.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Hosting.Abstractions/2.3.14": {
       "type": "package",
@@ -3994,12 +4088,12 @@
       "path": "microsoft.aspnetcore.mvc.formatters.json/2.3.15",
       "hashPath": "microsoft.aspnetcore.mvc.formatters.json.2.3.15.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Mvc.WebApiCompatShim/2.3.15": {
+    "Microsoft.AspNetCore.Mvc.WebApiCompatShim/2.3.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-M1CywuwXGfijlM3fu0dcHYyxj+Ng7EOy2D4vKLhmqknUrY4LkBCyLsdOJKwAaspi7t8sz+9oWqAC6pLZ+D2HkA==",
-      "path": "microsoft.aspnetcore.mvc.webapicompatshim/2.3.15",
-      "hashPath": "microsoft.aspnetcore.mvc.webapicompatshim.2.3.15.nupkg.sha512"
+      "sha512": "sha512-OuJQe9manFUSsDRFCzIHsdLqxkc9N5xTYVTshsMv5DIwgGntSx7tCRFTCAZ5u9Wl7MUJBeQ9DTrlUWtG3v4s2g==",
+      "path": "microsoft.aspnetcore.mvc.webapicompatshim/2.3.0",
+      "hashPath": "microsoft.aspnetcore.mvc.webapicompatshim.2.3.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.ResponseCaching.Abstractions/2.3.14": {
       "type": "package",
@@ -4021,6 +4115,41 @@
       "sha512": "sha512-KmDdf9YmijTv5ZWEQzNOYabWcfqYkSeDFatU9jkO20vmMbfbZY0HxfLop+2b5xsgs9+mhCjQMidZkW3PqfjSWw==",
       "path": "microsoft.aspnetcore.routing.abstractions/2.3.13",
       "hashPath": "microsoft.aspnetcore.routing.abstractions.2.3.13.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Server.Kestrel/2.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-D0vGB8Tp0UNMiAhT+pwAVeqDDx2OFrfpu/plwm0WhA+1DZvTLc99eDwGISL6LAY8x7a12lhl9w7/m+VdoyDu8Q==",
+      "path": "microsoft.aspnetcore.server.kestrel/2.2.0",
+      "hashPath": "microsoft.aspnetcore.server.kestrel.2.2.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Server.Kestrel.Core/2.3.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-O9W1Urzl5DGdeSQ1fRGd1c23BZQPitkhB0CCJt+H/A5PM4hFmNETh/BthwLA1axKb2fZMpWevd+IBi8Gs4O/ow==",
+      "path": "microsoft.aspnetcore.server.kestrel.core/2.3.6",
+      "hashPath": "microsoft.aspnetcore.server.kestrel.core.2.3.6.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Server.Kestrel.Https/2.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-nEH5mU6idUYS3/+9BKw2stMOM25ZdGwIH4P4kyj6PVkMPgQUTkBQ7l/ScPkepdhejcOlPa+g3+M4dYsSYPUJ8g==",
+      "path": "microsoft.aspnetcore.server.kestrel.https/2.2.0",
+      "hashPath": "microsoft.aspnetcore.server.kestrel.https.2.2.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions/2.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ya1kzWCtB4GnTU7nlSZdk06mQTycpR7yxCyLirltCyf9lItarSxiV045EJR9AxMvYiRVFQ3G4Tq4mmfgvpYs2g==",
+      "path": "microsoft.aspnetcore.server.kestrel.transport.abstractions/2.3.0",
+      "hashPath": "microsoft.aspnetcore.server.kestrel.transport.abstractions.2.3.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets/2.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qTACI0wePgAKCH+YKrMgChyfqJpjwgGZEtSuwBw6TjWLQ66THGasleia/7EZz2t2eAjwWxw8RA/D8ODrBqpj9A==",
+      "path": "microsoft.aspnetcore.server.kestrel.transport.sockets/2.2.0",
+      "hashPath": "microsoft.aspnetcore.server.kestrel.transport.sockets.2.2.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.WebUtilities/2.3.14": {
       "type": "package",
@@ -4050,40 +4179,40 @@
       "path": "microsoft.azure.cosmos/3.60.0",
       "hashPath": "microsoft.azure.cosmos.3.60.0.nupkg.sha512"
     },
-    "Microsoft.Azure.DurableTask.ApplicationInsights/0.13.2": {
+    "Microsoft.Azure.DurableTask.ApplicationInsights/0.11.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-joYkGM0XR2s/KDrH6HwAq5YmhdXeKmwUMaHCalo21xGz8EEDuw8n3FYY60UAi4x7OPMMyTQCS5UR71bz1JcrmQ==",
-      "path": "microsoft.azure.durabletask.applicationinsights/0.13.2",
-      "hashPath": "microsoft.azure.durabletask.applicationinsights.0.13.2.nupkg.sha512"
+      "sha512": "sha512-e2Y0hqpzWFXLYuA/E1Cgg2ZUZgvTcxdw6q8Viw0nHsrvb2Jr6Gewd3KvoivEOv4dYFThO2SLRDeAI9uiwAPuug==",
+      "path": "microsoft.azure.durabletask.applicationinsights/0.11.0",
+      "hashPath": "microsoft.azure.durabletask.applicationinsights.0.11.0.nupkg.sha512"
     },
-    "Microsoft.Azure.DurableTask.AzureStorage/2.11.3": {
+    "Microsoft.Azure.DurableTask.AzureStorage/2.10.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IT182JPwar8+Qh5e4fEfqRsvdCIUFUY1axjKAypjJMOez3+HDTHJMMOgE47l/IgUQvwUZqCsTnKTGoq03aku4w==",
-      "path": "microsoft.azure.durabletask.azurestorage/2.11.3",
-      "hashPath": "microsoft.azure.durabletask.azurestorage.2.11.3.nupkg.sha512"
+      "sha512": "sha512-QQHJX0LC79JweogOO9rvUyhAf9Ttu5Qo2FiM/p25W2kdYw0zmYuNfPkxtLt8B6sVk4Ro34KoPS7khyLi3lebTQ==",
+      "path": "microsoft.azure.durabletask.azurestorage/2.10.0",
+      "hashPath": "microsoft.azure.durabletask.azurestorage.2.10.0.nupkg.sha512"
     },
-    "Microsoft.Azure.DurableTask.Core/3.11.3": {
+    "Microsoft.Azure.DurableTask.Core/3.10.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-FM9J/dr1OX+O03+LI0m77u7girPbx+7qemCDFgu1jmAUTe/ISyZG0m0VwkDbCxyrH9llVfa4oQhQFZs5IBEjDw==",
-      "path": "microsoft.azure.durabletask.core/3.11.3",
-      "hashPath": "microsoft.azure.durabletask.core.3.11.3.nupkg.sha512"
+      "sha512": "sha512-gmCgnd6I26tHhGQvsZ+fi4ErjrYB5jXGqkTfcy3eIF8XD3vsP4SDRJ0XHOMcLxgvkouKo4NmYwhOGvPaUEEMMQ==",
+      "path": "microsoft.azure.durabletask.core/3.10.0",
+      "hashPath": "microsoft.azure.durabletask.core.3.10.0.nupkg.sha512"
     },
-    "Microsoft.Azure.DurableTask.Netherite/3.1.2": {
+    "Microsoft.Azure.DurableTask.Netherite/3.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-lCu0OSeHx/yO2/Llr9CnrDM7cnQofqsEiU/lZz0xic/2hxbDwHEg43bfxWLuRF5w5pyRqRhiw3aF0wu5hFXFOw==",
-      "path": "microsoft.azure.durabletask.netherite/3.1.2",
-      "hashPath": "microsoft.azure.durabletask.netherite.3.1.2.nupkg.sha512"
+      "sha512": "sha512-QnPv/6R+dpZiOuqCS9yBVwpZ0gTrog4e0+X5Ama8ALu/8Lb5EF5bLj2V9nAN0Ug+EAoGZAAHsbpizvgiJ0uvlQ==",
+      "path": "microsoft.azure.durabletask.netherite/3.1.1",
+      "hashPath": "microsoft.azure.durabletask.netherite.3.1.1.nupkg.sha512"
     },
-    "Microsoft.Azure.DurableTask.Netherite.AzureFunctions/3.1.2": {
+    "Microsoft.Azure.DurableTask.Netherite.AzureFunctions/3.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s+WMwRpT2iDpmxahcIx9uZEAlqeUBhSmdYQ8/XChypLXyya7WdIAsHjALcnS8Zb3na1UG0e6VqPuui82xKahtg==",
-      "path": "microsoft.azure.durabletask.netherite.azurefunctions/3.1.2",
-      "hashPath": "microsoft.azure.durabletask.netherite.azurefunctions.3.1.2.nupkg.sha512"
+      "sha512": "sha512-rgBJbKKU9QoM8faFCR51N+m+smE8eiTQgMBgpeqi3weoyKzQI/hG22JYHkbldJS65HzfZNZ76sBkI1jar8QbYA==",
+      "path": "microsoft.azure.durabletask.netherite.azurefunctions/3.1.1",
+      "hashPath": "microsoft.azure.durabletask.netherite.azurefunctions.3.1.1.nupkg.sha512"
     },
     "Microsoft.Azure.Functions.Analyzers/1.0.0": {
       "type": "package",
@@ -4098,6 +4227,13 @@
       "sha512": "sha512-eHIJ1bLaC+puwWcsJkk7StqLBr4IwR+dzO1iE/fN5lTcU9v/43F6kSmLk+A+CqRL+ZMuKIow3IkWm4tpZhAqQg==",
       "path": "microsoft.azure.functions.extensions.connector/1.0.0",
       "hashPath": "microsoft.azure.functions.extensions.connector.1.0.0.nupkg.sha512"
+    },
+    "Microsoft.Azure.Functions.Extensions.Dapr.Core/1.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DlLDdYAuFsBTAzRK2vAFpl0QWToJ2EV/8rxfoNWICGJTIjep/rVlMKsa87Ww667NfNbU8Ugm0DDl/OVZ+ra5sg==",
+      "path": "microsoft.azure.functions.extensions.dapr.core/1.0.1",
+      "hashPath": "microsoft.azure.functions.extensions.dapr.core.1.0.1.nupkg.sha512"
     },
     "Microsoft.Azure.Functions.Extensions.Mcp/1.6.0": {
       "type": "package",
@@ -4169,12 +4305,19 @@
       "path": "microsoft.azure.webjobs.extensions.cosmosdb/4.16.1",
       "hashPath": "microsoft.azure.webjobs.extensions.cosmosdb.4.16.1.nupkg.sha512"
     },
-    "Microsoft.Azure.WebJobs.Extensions.DurableTask/3.21.0": {
+    "Microsoft.Azure.WebJobs.Extensions.Dapr/1.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pmmq3OwYGXvnW5iOHOO3NSk3q5Lt9vH+OISM/Yl7okRQBMsRYh9J5irfo9zSDoZTZ5RC9seg7r1kImvb3L9oww==",
-      "path": "microsoft.azure.webjobs.extensions.durabletask/3.21.0",
-      "hashPath": "microsoft.azure.webjobs.extensions.durabletask.3.21.0.nupkg.sha512"
+      "sha512": "sha512-qBdhvSDkIhXg/xGjkQ+0juZg+ZmOV22u8d83OTIVCAXbkZw2NIxa1OxdzgIpeZdHlgj9reHSCKBdblgWTiyelQ==",
+      "path": "microsoft.azure.webjobs.extensions.dapr/1.0.1",
+      "hashPath": "microsoft.azure.webjobs.extensions.dapr.1.0.1.nupkg.sha512"
+    },
+    "Microsoft.Azure.WebJobs.Extensions.DurableTask/3.15.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BLvRPmWJdXsJqX/hg+E5PjebPYM7L5ZM1q/gNxHin+6cH7kk6dLXRhCO3ZmC5upl9wHOQqL1vbnDHDx4CiCxnw==",
+      "path": "microsoft.azure.webjobs.extensions.durabletask/3.15.3",
+      "hashPath": "microsoft.azure.webjobs.extensions.durabletask.3.15.3.nupkg.sha512"
     },
     "Microsoft.Azure.WebJobs.Extensions.DurableTask.Analyzers/0.5.0": {
       "type": "package",
@@ -4183,12 +4326,12 @@
       "path": "microsoft.azure.webjobs.extensions.durabletask.analyzers/0.5.0",
       "hashPath": "microsoft.azure.webjobs.extensions.durabletask.analyzers.0.5.0.nupkg.sha512"
     },
-    "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged/1.12.0": {
+    "Microsoft.Azure.WebJobs.Extensions.DurableTask.AzureManaged/1.10.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-S345x6LuXwKd/Cmtzauz3n1QBfFANRyT8nZlr6bMK5kE1bujsDkvXgGqlf1ljjalC0LgS8Hncjx4qt7U8Ocoew==",
-      "path": "microsoft.azure.webjobs.extensions.durabletask.azuremanaged/1.12.0",
-      "hashPath": "microsoft.azure.webjobs.extensions.durabletask.azuremanaged.1.12.0.nupkg.sha512"
+      "sha512": "sha512-Zn/Dxbvwt8rFGEhWjIPURxd2N69FSi9WoY0DNek2PoVwMxiDvbIIugDS5F+33QtURQD/+GEmUtVv0LNq18ow0A==",
+      "path": "microsoft.azure.webjobs.extensions.durabletask.azuremanaged/1.10.2",
+      "hashPath": "microsoft.azure.webjobs.extensions.durabletask.azuremanaged.1.10.2.nupkg.sha512"
     },
     "Microsoft.Azure.WebJobs.Extensions.EventGrid/3.5.0": {
       "type": "package",
@@ -4211,12 +4354,12 @@
       "path": "microsoft.azure.webjobs.extensions.http/3.2.1",
       "hashPath": "microsoft.azure.webjobs.extensions.http.3.2.1.nupkg.sha512"
     },
-    "Microsoft.Azure.WebJobs.Extensions.Kafka/4.3.3": {
+    "Microsoft.Azure.WebJobs.Extensions.Kafka/4.3.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/mFvAcFRwQ2e3latJkhvDcnm0+sIYpq741Q1Bn5IiIVKdIEG7VeBF96pgsoAdXFrysJskJKH5Dq/iiVKIU/7MQ==",
-      "path": "microsoft.azure.webjobs.extensions.kafka/4.3.3",
-      "hashPath": "microsoft.azure.webjobs.extensions.kafka.4.3.3.nupkg.sha512"
+      "sha512": "sha512-aGSnO2BFd2ixPoInj6hp6DLAqolvpxAU4beCqLMOmSxCdGWCl8I9XTB4KSRC3ysatz96kkII9bMH9n/CofwBSw==",
+      "path": "microsoft.azure.webjobs.extensions.kafka/4.3.2",
+      "hashPath": "microsoft.azure.webjobs.extensions.kafka.4.3.2.nupkg.sha512"
     },
     "Microsoft.Azure.WebJobs.Extensions.MySql/1.0.133": {
       "type": "package",
@@ -4386,96 +4529,89 @@
       "path": "microsoft.data.sqlclient.sni.runtime/5.2.0",
       "hashPath": "microsoft.data.sqlclient.sni.runtime.5.2.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Abstractions/1.28.0": {
+    "Microsoft.DurableTask.Abstractions/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-xupUTRYuPKe1KEoUrgW3L3Gscujhr7DXyivm4n35PzSTHYcF+YuaVC9i1NrCowrpdBumz3DZZE6ZbhoMbdrVTQ==",
-      "path": "microsoft.durabletask.abstractions/1.28.0",
-      "hashPath": "microsoft.durabletask.abstractions.1.28.0.nupkg.sha512"
+      "sha512": "sha512-vpIRvPSQ0jvtjsDGo7k84IWIRfXn1yMvLe1KpJzG8CoHRS2N1Mx+WaOGRhPcBmf1631GgEL9FKkRNQumSnEAkw==",
+      "path": "microsoft.durabletask.abstractions/1.25.0",
+      "hashPath": "microsoft.durabletask.abstractions.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.AzureManagedBackend/1.12.0": {
+    "Microsoft.DurableTask.AzureManagedBackend/1.10.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-M7x1mXBJYOS0wdsDreo5WU9zp14jAmhxMcW/25bCyRq9YzzJELp4fhiCLsZsJoSw8RfzmUliSOzQZnJ+OndMCg==",
-      "path": "microsoft.durabletask.azuremanagedbackend/1.12.0",
-      "hashPath": "microsoft.durabletask.azuremanagedbackend.1.12.0.nupkg.sha512"
+      "sha512": "sha512-gaC3y73f7Lh1nzvWVax6Pv2cUm7RfVGpvA8k8nzljgBZn/MwJPjzQZCJSSzSL7X1Rm0jE5I3MNK4kflQXNleZg==",
+      "path": "microsoft.durabletask.azuremanagedbackend/1.10.2",
+      "hashPath": "microsoft.durabletask.azuremanagedbackend.1.10.2.nupkg.sha512"
     },
-    "Microsoft.DurableTask.AzureManagedBackend.Protobuf/1.12.0": {
+    "Microsoft.DurableTask.AzureManagedBackend.Protobuf/1.10.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-L0CPQiBzwPgNm5o3gvnDuryPMzcNtLs2Os5PBvTOuOB2y6M4rEQNJihplYmB9i1Rhjwubtk/Ua7MSuawJOEBpQ==",
-      "path": "microsoft.durabletask.azuremanagedbackend.protobuf/1.12.0",
-      "hashPath": "microsoft.durabletask.azuremanagedbackend.protobuf.1.12.0.nupkg.sha512"
+      "sha512": "sha512-yQ1mxCQo9CLScNWi+gkjvLuOTns6PM1RoVHzlGCa7e/DjLS+S06Owy5tA3KTIjy5ZKKJc4aBIpTCKh2ez4zM9w==",
+      "path": "microsoft.durabletask.azuremanagedbackend.protobuf/1.10.2",
+      "hashPath": "microsoft.durabletask.azuremanagedbackend.protobuf.1.10.2.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Client/1.28.0": {
+    "Microsoft.DurableTask.Client/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s5BIKyZI3suGGB1cY/iPshnxgH5tZ9F0ncZYhUpjTtPTsuA0J9Xpiq8R3XojhSu9UIqGlvAzFP6Q4gz+V2Q13g==",
-      "path": "microsoft.durabletask.client/1.28.0",
-      "hashPath": "microsoft.durabletask.client.1.28.0.nupkg.sha512"
+      "sha512": "sha512-u+iQqStb+y1CGTCOPR7K0zp3QRF1qXCJx+GtI+AJP8Y5/ovimrkxWOe7Gq4GPr2oGtkSzQ5MLh8txuE86o4UQA==",
+      "path": "microsoft.durabletask.client/1.25.0",
+      "hashPath": "microsoft.durabletask.client.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Client.Grpc/1.28.0": {
+    "Microsoft.DurableTask.Client.Grpc/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-1Muyi7FkVLwIv/mWoLTNcY9+h0Rj+jfcRYxksU/Kmj+fnobFC2SMqNwLUksXeemUQZ4MtNwdwCzFYLQCBr69cw==",
-      "path": "microsoft.durabletask.client.grpc/1.28.0",
-      "hashPath": "microsoft.durabletask.client.grpc.1.28.0.nupkg.sha512"
+      "sha512": "sha512-eor0bQZuafVMtQ0ypZWuWJsh3b2iI1y++b3D9KzcLmLd/XVxmlx2x5PBYnR19ZEJQgNW3CkbNbeYor3dNdGYeg==",
+      "path": "microsoft.durabletask.client.grpc/1.25.0",
+      "hashPath": "microsoft.durabletask.client.grpc.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Extensions.AzureBlobPayloads/1.28.0": {
+    "Microsoft.DurableTask.Extensions.AzureBlobPayloads/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-QEVd6rczQswZ8jdco+tmfXXcJi7suT7BCXf6bo6rGGvIV/SnQbfWGM3ZYeB4/1bhRnBqqz1hDsqVwssbt3MqYQ==",
-      "path": "microsoft.durabletask.extensions.azureblobpayloads/1.28.0",
-      "hashPath": "microsoft.durabletask.extensions.azureblobpayloads.1.28.0.nupkg.sha512"
+      "sha512": "sha512-R2ukv3MpOPNcXM33O6zvUaf6sdLrsaiG4i+csJ3DoMmQb0LNnGBquZJx7ulxKvHLHc0WVjUrC7/u9AljW/870g==",
+      "path": "microsoft.durabletask.extensions.azureblobpayloads/1.25.0",
+      "hashPath": "microsoft.durabletask.extensions.azureblobpayloads.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged/1.12.0": {
+    "Microsoft.DurableTask.Extensions.AzureBlobPayloads.AzureManaged/1.10.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-PVH3rZmiPZ43y1G2AUrhBV3u5uiDUZddj3VfAkJtonbIQpmX+5pWFfFrx8feJX7ogfsCPUwU11QjIxdQbAJBSw==",
-      "path": "microsoft.durabletask.extensions.azureblobpayloads.azuremanaged/1.12.0",
-      "hashPath": "microsoft.durabletask.extensions.azureblobpayloads.azuremanaged.1.12.0.nupkg.sha512"
+      "sha512": "sha512-sQIipnSzBT3Cf1p62FcyZGN3s5Sas92fiac4P+0JT5O9BhKRBRzTrfleeNW/1JtBTpdpPAXifKVYDbwIkYgeLA==",
+      "path": "microsoft.durabletask.extensions.azureblobpayloads.azuremanaged/1.10.2",
+      "hashPath": "microsoft.durabletask.extensions.azureblobpayloads.azuremanaged.1.10.2.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Grpc/1.28.0": {
+    "Microsoft.DurableTask.Grpc/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-hbw4BdNWEXtB4MxFABHc4nJ0I6GjeVJr8zi9gXLAfmFdPW5iaR5Tll8NM4Mdk+NzW76cr9oP44sJEWQeRcyWWA==",
-      "path": "microsoft.durabletask.grpc/1.28.0",
-      "hashPath": "microsoft.durabletask.grpc.1.28.0.nupkg.sha512"
+      "sha512": "sha512-38+XB7btms8Ig9uLAWl5TQ20ohLa1AYKKh4OWVS+HKODBCqbfiPkdp8E+DbWxkGUvOBKgvo9sRjYGoOiIYfipQ==",
+      "path": "microsoft.durabletask.grpc/1.25.0",
+      "hashPath": "microsoft.durabletask.grpc.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.LargePayloadPurge.Abstractions/1.28.0": {
+    "Microsoft.DurableTask.SqlServer/1.8.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-NSenAvlliS6CZLY0uzaFqCBz1LBbhwaKJLVA320NiR+bLmjdAaSLzjV0PCIQVuyh3A+P2FYiE1gi9X6DVJHpGw==",
-      "path": "microsoft.durabletask.largepayloadpurge.abstractions/1.28.0",
-      "hashPath": "microsoft.durabletask.largepayloadpurge.abstractions.1.28.0.nupkg.sha512"
+      "sha512": "sha512-Vu7EMVcNOu90eCqnOmjchzWROs6ZsqoL3FObKL9uTWM+bsAq4J/An60BBlrgdZfx+fnqo3NkybLHQL5uRS4wJQ==",
+      "path": "microsoft.durabletask.sqlserver/1.8.1",
+      "hashPath": "microsoft.durabletask.sqlserver.1.8.1.nupkg.sha512"
     },
-    "Microsoft.DurableTask.SqlServer/1.9.0": {
+    "Microsoft.DurableTask.SqlServer.AzureFunctions/1.8.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-A5Nm4wX00oIwyBvIhhE1LWQBB7OFWoXvpVZqgeagCS6cJuoBJcEdZwPJewd+kRTbf2z3TJIsu64aywOWDLVO1w==",
-      "path": "microsoft.durabletask.sqlserver/1.9.0",
-      "hashPath": "microsoft.durabletask.sqlserver.1.9.0.nupkg.sha512"
+      "sha512": "sha512-8pH9G65T/QTg33u+Fn2QCa/g7/zeJ0rSsz2T+kEtiBOy5KWvF8v0KZkxcZf85/JpNP5+jv2tXViPTgzFVSNzcA==",
+      "path": "microsoft.durabletask.sqlserver.azurefunctions/1.8.1",
+      "hashPath": "microsoft.durabletask.sqlserver.azurefunctions.1.8.1.nupkg.sha512"
     },
-    "Microsoft.DurableTask.SqlServer.AzureFunctions/1.9.0": {
+    "Microsoft.DurableTask.Worker/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-JaJLIbZTsepNF0puua5eE1gV54fADdrDas+4vfyg3hgNmkENMikTEeTmC9gL9rn+N9vQbmGYZj5a6u7+skSwMg==",
-      "path": "microsoft.durabletask.sqlserver.azurefunctions/1.9.0",
-      "hashPath": "microsoft.durabletask.sqlserver.azurefunctions.1.9.0.nupkg.sha512"
+      "sha512": "sha512-+z6IjInPsREORXYKbYRaYzoESjeT+IpuHGjir4edKvDSdaFErW3zpN2b8PLXBiaEqflAVp/pL0N+7HG44ImOWg==",
+      "path": "microsoft.durabletask.worker/1.25.0",
+      "hashPath": "microsoft.durabletask.worker.1.25.0.nupkg.sha512"
     },
-    "Microsoft.DurableTask.Worker/1.28.0": {
+    "Microsoft.DurableTask.Worker.Grpc/1.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/tXdIGPz2d/9oSalBPCiGSucFkjeAb9dQ1vKz/jroGEsGjHITWfPH2lyArZyqnYLabfWeexl7xZEYraQDLiUoQ==",
-      "path": "microsoft.durabletask.worker/1.28.0",
-      "hashPath": "microsoft.durabletask.worker.1.28.0.nupkg.sha512"
-    },
-    "Microsoft.DurableTask.Worker.Grpc/1.28.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-Gb0pCuFdCrbRFPbk5PssM21E/Io7yW9fJ+3zDYGjvWwmqZarBn3QJq+OjOcm8pIpQrqlyVWmq8nF+IYonco9Tg==",
-      "path": "microsoft.durabletask.worker.grpc/1.28.0",
-      "hashPath": "microsoft.durabletask.worker.grpc.1.28.0.nupkg.sha512"
+      "sha512": "sha512-beweVPbC1IQnkVgy6a8UINlfV142eAJ/SssIB+DEZPQ8W/K+/TdFbAA54hADCBct+V4ZDruXjyo49nd+4LuKdg==",
+      "path": "microsoft.durabletask.worker.grpc/1.25.0",
+      "hashPath": "microsoft.durabletask.worker.grpc.1.25.0.nupkg.sha512"
     },
     "Microsoft.Extensions.AI.Abstractions/9.10.0": {
       "type": "package",
@@ -4568,12 +4704,12 @@
       "path": "microsoft.extensions.dependencyinjection/8.0.1",
       "hashPath": "microsoft.extensions.dependencyinjection.8.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.22": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-SFzDXodpxwCTJQ9IsmqhCsh8fAElRqGtuOqwQACA7pKBj277g+A8q8zzZebk0Q+MKrHX+WFT3/i64n4BdhsMpQ==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/9.0.22",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.9.0.22.nupkg.sha512"
+      "sha512": "sha512-Tr74eP0oQ3AyC24ch17N8PuEkrPbD0JqIfENCYqmgKYNOmL8wQKzLJu3ObxTUDrjnn4rHoR1qKa37/eQyHmCDA==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/9.0.1",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.9.0.1.nupkg.sha512"
     },
     "Microsoft.Extensions.DependencyModel/8.0.2": {
       "type": "package",
@@ -4918,20 +5054,6 @@
       "path": "pipelines.sockets.unofficial/2.2.8",
       "hashPath": "pipelines.sockets.unofficial.2.2.8.nupkg.sha512"
     },
-    "protobuf-net.Core/3.2.12": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-8kpui+OKAr/IzFfdvkqGcIO859riNT1bp5hLKudY55lHd9oS3daHkvA9XyXiC+yGLRpg+XCc+ZUkNA8u8sXJTw==",
-      "path": "protobuf-net.core/3.2.12",
-      "hashPath": "protobuf-net.core.3.2.12.nupkg.sha512"
-    },
-    "protobuf-net.Reflection/3.2.12": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-bpNTENWPqP2mx1sJJ5C6qZ2xP+f/E3dQF9MYY+xZ+RHxe3sLg+sPyBSCcJDTCY0e4dVIwQ/02gS8m4tVClDoKQ==",
-      "path": "protobuf-net.reflection/3.2.12",
-      "hashPath": "protobuf-net.reflection.3.2.12.nupkg.sha512"
-    },
     "RabbitMQ.Client/6.8.1": {
       "type": "package",
       "serviceable": true,
@@ -5268,12 +5390,12 @@
       "path": "system.clientmodel/1.8.0",
       "hashPath": "system.clientmodel.1.8.0.nupkg.sha512"
     },
-    "System.CodeDom/8.0.0": {
+    "System.CodeDom/4.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-WTlRjL6KWIMr/pAaq3rYqh0TJlzpouaQ/W1eelssHgtlwHAH25jXTkUphTYx9HaIIf7XA6qs/0+YhtLEQRkJ+Q==",
-      "path": "system.codedom/8.0.0",
-      "hashPath": "system.codedom.8.0.0.nupkg.sha512"
+      "sha512": "sha512-2sCCb7doXEwtYAbqzbF/8UAeDRMNmPaQbU2q50Psg1J9KzumyVVCgKQY8s53WIPTufNT0DpSe9QRvVjOzfDWBA==",
+      "path": "system.codedom/4.4.0",
+      "hashPath": "system.codedom.4.4.0.nupkg.sha512"
     },
     "System.Collections/4.3.0": {
       "type": "package",
@@ -5513,12 +5635,12 @@
       "path": "system.linq.expressions/4.3.0",
       "hashPath": "system.linq.expressions.4.3.0.nupkg.sha512"
     },
-    "System.Memory/4.5.5": {
+    "System.Memory/4.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-XIWiDvKPXaTveaB7HVganDlOCRoj03l+jrwNvcge/t8vhGYKvqV+dMv6G4SAX2NoNmN0wZfVPTAlFwZcZvVOUw==",
-      "path": "system.memory/4.5.5",
-      "hashPath": "system.memory.4.5.5.nupkg.sha512"
+      "sha512": "sha512-OEkbBQoklHngJ8UD8ez2AERSk2g+/qpAaSWWCBFbpH727HxDq5ydVkuncBaKcKfwRqXGWx64dS6G1SUScMsitg==",
+      "path": "system.memory/4.6.0",
+      "hashPath": "system.memory.4.6.0.nupkg.sha512"
     },
     "System.Memory.Data/8.0.1": {
       "type": "package",
@@ -5562,12 +5684,12 @@
       "path": "system.net.sockets/4.3.0",
       "hashPath": "system.net.sockets.4.3.0.nupkg.sha512"
     },
-    "System.Numerics.Vectors/4.5.0": {
+    "System.Numerics.Vectors/4.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-QQTlPTl06J/iiDbJCiepZ4H//BVraReU4O4EoRw1U02H5TLUIT7xn3GnDp9AXPSlJUDyFs4uWjWafNX6WrAojQ==",
-      "path": "system.numerics.vectors/4.5.0",
-      "hashPath": "system.numerics.vectors.4.5.0.nupkg.sha512"
+      "sha512": "sha512-t+SoieZsRuEyiw/J+qXUbolyO219tKQQI0+2/YI+Qv7YdGValA6WiuokrNKqjrTNsy5ABWU11bdKOzUdheteXg==",
+      "path": "system.numerics.vectors/4.6.0",
+      "hashPath": "system.numerics.vectors.4.6.0.nupkg.sha512"
     },
     "System.ObjectModel/4.3.0": {
       "type": "package",
@@ -5709,12 +5831,12 @@
       "path": "system.runtime.caching/8.0.1",
       "hashPath": "system.runtime.caching.8.0.1.nupkg.sha512"
     },
-    "System.Runtime.CompilerServices.Unsafe/6.0.0": {
+    "System.Runtime.CompilerServices.Unsafe/6.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/iUeP3tq1S0XdNNoMz5C9twLSrM/TH+qElHkXWaPvuNOt+99G75NrV0OS2EqHx5wMN7popYjpc8oTjC1y16DLg==",
-      "path": "system.runtime.compilerservices.unsafe/6.0.0",
-      "hashPath": "system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512"
+      "sha512": "sha512-5o/HZxx6RVqYlhKSq8/zronDkALJZUT2Vz0hx43f0gwe8mwlM0y2nYlqdBwLMzr262Bwvpikeb/yEwkAa5PADg==",
+      "path": "system.runtime.compilerservices.unsafe/6.1.0",
+      "hashPath": "system.runtime.compilerservices.unsafe.6.1.0.nupkg.sha512"
     },
     "System.Runtime.Extensions/4.3.0": {
       "type": "package",
@@ -5772,12 +5894,12 @@
       "path": "system.security.cryptography.algorithms/4.3.0",
       "hashPath": "system.security.cryptography.algorithms.4.3.0.nupkg.sha512"
     },
-    "System.Security.Cryptography.Cng/4.3.0": {
+    "System.Security.Cryptography.Cng/5.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-03idZOqFlsKRL4W+LuCpJ6dBYDUWReug6lZjBa3uJWnk5sPCUXckocevTaUA8iT/MFSrY/2HXkOt753xQ/cf8g==",
-      "path": "system.security.cryptography.cng/4.3.0",
-      "hashPath": "system.security.cryptography.cng.4.3.0.nupkg.sha512"
+      "sha512": "sha512-jIMXsKn94T9JY7PvPq/tMfqa6GAaHpElRDpmG+SuL+D3+sTw2M8VhnibKnN8Tq+4JqbPJ/f+BwtLeDMEnzAvRg==",
+      "path": "system.security.cryptography.cng/5.0.0",
+      "hashPath": "system.security.cryptography.cng.5.0.0.nupkg.sha512"
     },
     "System.Security.Cryptography.Csp/4.3.0": {
       "type": "package",
